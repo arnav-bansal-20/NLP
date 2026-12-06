@@ -1,0 +1,52 @@
+[
+  {
+    "cleaning_operation": "1. HTML/Unicode/Control Normalization",
+    "tokens_before": 11124423,
+    "tokens_after": 10954153,
+    "tokens_removed": 170270,
+    "percentage_removed": 1.5306,
+    "docs_before": 171908,
+    "docs_after": 170599,
+    "reason_for_cleaning": "Strip HTML/XML tags, BOM, zero-width & control chars, apply NFC, fix orphaned Devanagari marks"
+  },
+  {
+    "cleaning_operation": "2. Web Noise, Emojis & Boilerplate Removal",
+    "tokens_before": 10954153,
+    "tokens_after": 10936722,
+    "tokens_removed": 17431,
+    "percentage_removed": 0.1591,
+    "docs_before": 170599,
+    "docs_after": 167366,
+    "reason_for_cleaning": "Remove URLs, emails, @mentions, #hashtags, emojis, repeated punctuation, and boilerplate headers"
+  },
+  {
+    "cleaning_operation": "3. Language & Script Filtering",
+    "tokens_before": 10936722,
+    "tokens_after": 10927706,
+    "tokens_removed": 9016,
+    "percentage_removed": 0.0824,
+    "docs_before": 167366,
+    "docs_after": 167147,
+    "reason_for_cleaning": "Filter out non-Hindi / low-Devanagari-ratio documents (<40% Devanagari) and ultra-short fragments"
+  },
+  {
+    "cleaning_operation": "4. Document & Sentence Deduplication",
+    "tokens_before": 10927706,
+    "tokens_after": 10245283,
+    "tokens_removed": 682423,
+    "percentage_removed": 6.2449,
+    "docs_before": 167147,
+    "docs_after": 166826,
+    "reason_for_cleaning": "Remove exact duplicate documents and duplicate sentences within/across documents"
+  },
+  {
+    "cleaning_operation": "5. Word-Analysis Filtering (Non-Hindi, Numerals, Punctuation)",
+    "tokens_before": 10245283,
+    "tokens_after": 9097337,
+    "tokens_removed": 1147946,
+    "percentage_removed": 11.2046,
+    "docs_before": 166826,
+    "docs_after": 166826,
+    "reason_for_cleaning": "Exclude punctuation, Arabic/Devanagari numerals, and non-Hindi tokens for pure vocabulary analysis"
+  }
+]

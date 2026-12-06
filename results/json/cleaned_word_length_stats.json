@@ -1,0 +1,567 @@
+{
+  "prefix": "cleaned",
+  "type_codepoint_stats": {
+    "total_items": 210092,
+    "min_length": 1,
+    "max_length": 103,
+    "mean": 7.4206,
+    "median": 7,
+    "mode": 6,
+    "mode_count": 34765,
+    "std_dev": 2.9743,
+    "variance": 8.8463
+  },
+  "type_grapheme_stats": {
+    "total_items": 210092,
+    "min_length": 1,
+    "max_length": 69,
+    "mean": 4.0289,
+    "median": 4,
+    "mode": 4,
+    "mode_count": 58610,
+    "std_dev": 1.632,
+    "variance": 2.6634
+  },
+  "token_codepoint_stats": {
+    "total_items": 9097337,
+    "min_length": 1,
+    "max_length": 103,
+    "mean": 4.2222,
+    "median": 4,
+    "mode": 2,
+    "mode_count": 2645278,
+    "std_dev": 2.2501,
+    "variance": 5.0629
+  },
+  "token_grapheme_stats": {
+    "total_items": 9097337,
+    "min_length": 1,
+    "max_length": 69,
+    "mean": 2.3582,
+    "median": 2,
+    "mode": 2,
+    "mode_count": 3048080,
+    "std_dev": 1.1762,
+    "variance": 1.3835
+  },
+  "unusually_long_words_top50": [
+    {
+      "word": "ममता-दीदी-का-चुनावी-दांवअसम-के-बाद-अब-पश्चिम-बंगाल-सरकार-ने-भी-पेट्रोल-डीजल-के-दामों-में-की-कटौती-कल-से",
+      "frequency": 1,
+      "codepoint_length": 103,
+      "grapheme_length": 69
+    },
+    {
+      "word": "दक्षिण-दौसा-सीकर-झुंझुनू-अलवर-भरतपुर-धौलपुर-सवाईमाधोपुर-करौली-टोंक-केकडी-ब्यावर-गंगापुर-डीग-कोटपुतली",
+      "frequency": 1,
+      "codepoint_length": 100,
+      "grapheme_length": 67
+    },
+    {
+      "word": "जशपुरकुंकुरीमाइनपतकमलेशपुरमहेशपुरकुरदारसरोदादादरगंगरेलकोंडागांवनाथियानवागांवजगदलपुरचित्रकूटतीर्थगढ़",
+      "frequency": 1,
+      "codepoint_length": 99,
+      "grapheme_length": 62
+    },
+    {
+      "word": "डॉक्टरबंसलकामाननाहैकिपेशंटकोबेहतरट्रीटमेंटदेनेकेलिएसरकारकोजरूरीकानूनलागूकरनेचाहिए",
+      "frequency": 1,
+      "codepoint_length": 81,
+      "grapheme_length": 48
+    },
+    {
+      "word": "दिल्लीकेएंटीक्वैकरीसेलकेडॉक्टरअनिलबंसलकेअनुसारहरमहीनेट्रीटमेंटकेदौरानलापरवाहीके",
+      "frequency": 1,
+      "codepoint_length": 79,
+      "grapheme_length": 44
+    },
+    {
+      "word": "हैकिस्वीकृतऔरप्राकृतिकउत्पादोंजैसेगुडनाइटनेचुरल्सनीमअगरबत्तीकाहीउपयोगकरनेमेंही",
+      "frequency": 1,
+      "codepoint_length": 78,
+      "grapheme_length": 43
+    },
+    {
+      "word": "उदयपुर-डूंगरपुर-बांसवाड़ा-प्रतापगढ-राजसमंद-चितौड़गढ-भीलवाड़ा-सलूम्बर-शाहपुरा",
+      "frequency": 1,
+      "codepoint_length": 76,
+      "grapheme_length": 49
+    },
+    {
+      "word": "हाजीपुरगुरूदासपुरचेन्नईगुवाहाटीमुंबईअहमदाबादजयपुरइंफाललखनऊआगरा",
+      "frequency": 2,
+      "codepoint_length": 62,
+      "grapheme_length": 40
+    },
+    {
+      "word": "अगरपेशंटकेइलाजकेदौरानडॉक्टरोंकीलापरवाहीसेपेटमेंकपड़ाछूटजाताहै",
+      "frequency": 1,
+      "codepoint_length": 61,
+      "grapheme_length": 35
+    },
+    {
+      "word": "कंबोडियाइंडोनेशियालाओसमलेशियाम्यांमारफिलीपींससिंगापुरथाईलैंड",
+      "frequency": 1,
+      "codepoint_length": 60,
+      "grapheme_length": 31
+    },
+    {
+      "word": "अमेरिकीजनतासहितदुनियाभरकेलोगोंकोऔरअधिकखतरनाकस्थितिमेंडालदेगी",
+      "frequency": 1,
+      "codepoint_length": 60,
+      "grapheme_length": 36
+    },
+    {
+      "word": "इसकेविपरीतयहमहामारीकेखिलाफलड़ाईमेंवैश्विकसहयोगमेंबाधाडालेगी",
+      "frequency": 1,
+      "codepoint_length": 59,
+      "grapheme_length": 34
+    },
+    {
+      "word": "बंगलुरुचित्रदुर्गबीजापुरशोलापुरऔरंगाबादधुलेइंदौरग्वालियर",
+      "frequency": 1,
+      "codepoint_length": 56,
+      "grapheme_length": 30
+    },
+    {
+      "word": "यमनियमासनप्राणायामप्रत्याहारधारणाध्यानसमाधयोऽष्टांगानि",
+      "frequency": 1,
+      "codepoint_length": 54,
+      "grapheme_length": 28
+    },
+    {
+      "word": "अभीस्थितियहहैकिदिल्लीमेडिकलकाउंसिलएक्शननहींलेपारहीहै",
+      "frequency": 1,
+      "codepoint_length": 52,
+      "grapheme_length": 28
+    },
+    {
+      "word": "अफगानिस्तानबांग्लादेशभूटानभारतमालदीवनेपालपाकिस्तान",
+      "frequency": 1,
+      "codepoint_length": 50,
+      "grapheme_length": 27
+    },
+    {
+      "word": "पर्सेंटनर्सिंगहोममेंझोलाछापयानकलीडॉक्टरकामकररहेहैं",
+      "frequency": 1,
+      "codepoint_length": 50,
+      "grapheme_length": 27
+    },
+    {
+      "word": "छतरपुरसतापदाकोणार्कआस्ट्रांगनौगांवपारादीपरतनपुर",
+      "frequency": 1,
+      "codepoint_length": 47,
+      "grapheme_length": 27
+    },
+    {
+      "word": "संकटसेबाहरनिकलनेऔरसततविकासहासिलकरनेकामूलतरीकाहै",
+      "frequency": 1,
+      "codepoint_length": 47,
+      "grapheme_length": 32
+    },
+    {
+      "word": "महानदीगोदावरीकृष्णापैन्नारपलारकावेरीवैगईगुंडार",
+      "frequency": 1,
+      "codepoint_length": 46,
+      "grapheme_length": 25
+    },
+    {
+      "word": "जोधपुर-नागौर-पाली-जैसलमेर-बाड़मेर-जालोर-सिरोही",
+      "frequency": 1,
+      "codepoint_length": 46,
+      "grapheme_length": 30
+    },
+    {
+      "word": "चेन्नईबैंग्लौरविशाखापट्टनमअहमदाबादभरूचजगदलपुर",
+      "frequency": 1,
+      "codepoint_length": 45,
+      "grapheme_length": 28
+    },
+    {
+      "word": "तुम-मुझे-लिंक-करो-मैं-तुम्हें-लिंक-करता-हूँ",
+      "frequency": 1,
+      "codepoint_length": 43,
+      "grapheme_length": 25
+    },
+    {
+      "word": "षोडशेकृतवान्भाष्यम्द्वात्रिंशेमुनिरभ्यगात्",
+      "frequency": 1,
+      "codepoint_length": 42,
+      "grapheme_length": 17
+    },
+    {
+      "word": "प्रदेशझारखंडमध्यप्रदेशतेलंगानाउत्तरप्रदेश",
+      "frequency": 1,
+      "codepoint_length": 41,
+      "grapheme_length": 22
+    },
+    {
+      "word": "बद्धाभुविमुक्तिदास्युरमृतंयस्यांमृताजन्तव",
+      "frequency": 1,
+      "codepoint_length": 41,
+      "grapheme_length": 18
+    },
+    {
+      "word": "अन्यानिमुक्तिक्षेत्राणिकाशीप्राप्तिकराणिच",
+      "frequency": 1,
+      "codepoint_length": 41,
+      "grapheme_length": 16
+    },
+    {
+      "word": "देहपतनेऽपिदेहिनांमुक्तिरेवभवतीतिनिश्चितम्",
+      "frequency": 1,
+      "codepoint_length": 41,
+      "grapheme_length": 22
+    },
+    {
+      "word": "तावत्प्रकीर्णकोदीर्ण-चारुपत्रांकुरश्रियम्",
+      "frequency": 1,
+      "codepoint_length": 41,
+      "grapheme_length": 18
+    },
+    {
+      "word": "रात्रोदितेरुडुविनिर्गतमंगलग्नेत्याहूतवान्",
+      "frequency": 1,
+      "codepoint_length": 41,
+      "grapheme_length": 19
+    },
+    {
+      "word": "आयुर्वेदकाडॉक्टरएलोपैथकाट्रीटमेंटकररहाहै",
+      "frequency": 1,
+      "codepoint_length": 40,
+      "grapheme_length": 22
+    },
+    {
+      "word": "पूर्वपुण्यनिचयेनलभ्यतेविश्वनाथनगरीगरीयसी",
+      "frequency": 1,
+      "codepoint_length": 40,
+      "grapheme_length": 22
+    },
+    {
+      "word": "यपरिप्राप्तभारतवर्षस्यांजलिबद्धपूर्वकेयं",
+      "frequency": 1,
+      "codepoint_length": 40,
+      "grapheme_length": 19
+    },
+    {
+      "word": "कोटा-बूंदी-जयपुर-दिल्ली-भीलवाड़ा-उदयपुर",
+      "frequency": 1,
+      "codepoint_length": 39,
+      "grapheme_length": 24
+    },
+    {
+      "word": "एकैवासीत्यजुर्वेदस्तंचतुर्धाःव्यवर्तयत्",
+      "frequency": 1,
+      "codepoint_length": 39,
+      "grapheme_length": 17
+    },
+    {
+      "word": "चन्द्रार्क-कोटिघटितोज्ज्वल-दिव्य-मूर्ते",
+      "frequency": 1,
+      "codepoint_length": 39,
+      "grapheme_length": 17
+    },
+    {
+      "word": "आस्ट्रेलियाफिजीन्यूजीलैंडपापुआन्यूगिनी",
+      "frequency": 1,
+      "codepoint_length": 38,
+      "grapheme_length": 16
+    },
+    {
+      "word": "जन्तोर्दक्षिणकर्णेतुमत्तारंसमुपादिशेत्",
+      "frequency": 1,
+      "codepoint_length": 38,
+      "grapheme_length": 17
+    },
+    {
+      "word": "श्रीचन्द्रिका-कलित-निर्मल-शुभ्रवस्त्रे",
+      "frequency": 1,
+      "codepoint_length": 38,
+      "grapheme_length": 17
+    },
+    {
+      "word": "गणपतिमातृकामार्गदेवतापराजिताशमीपूजनानि",
+      "frequency": 1,
+      "codepoint_length": 38,
+      "grapheme_length": 22
+    },
+    {
+      "word": "गंगानगर-हनुमानगढ-चुरू-बीकानेर-अनूपगढ़",
+      "frequency": 1,
+      "codepoint_length": 37,
+      "grapheme_length": 26
+    },
+    {
+      "word": "जगद्व्यापिनींवीणा-पुस्तक-धारिणीमभयदां",
+      "frequency": 1,
+      "codepoint_length": 37,
+      "grapheme_length": 19
+    },
+    {
+      "word": "बैयप्पनहल्लीव्हाईटफ़िल्डबैयप्पनहल्ली",
+      "frequency": 1,
+      "codepoint_length": 36,
+      "grapheme_length": 17
+    },
+    {
+      "word": "रावलपिंडी-मुरी-मुज़फ्फराबाद-बारामूला",
+      "frequency": 1,
+      "codepoint_length": 36,
+      "grapheme_length": 20
+    },
+    {
+      "word": "समवायांग-व्याख्याप्रज्ञप्तिदोर्लताम्",
+      "frequency": 1,
+      "codepoint_length": 36,
+      "grapheme_length": 15
+    },
+    {
+      "word": "मुगलसरायपटनाबखतियारपुरसीतापुरहावड़ा",
+      "frequency": 1,
+      "codepoint_length": 35,
+      "grapheme_length": 23
+    },
+    {
+      "word": "मध्यप्रदेशमहाराष्ट्रछत्तीसगढ़झारखंड",
+      "frequency": 1,
+      "codepoint_length": 35,
+      "grapheme_length": 18
+    },
+    {
+      "word": "प्रोत्साहनःस्टार्टअपग्रामीणउद्यमिता",
+      "frequency": 1,
+      "codepoint_length": 35,
+      "grapheme_length": 15
+    },
+    {
+      "word": "आस्ट्रेलियाभूटानगिनीमाल्डोवाजांबिया",
+      "frequency": 1,
+      "codepoint_length": 35,
+      "grapheme_length": 15
+    },
+    {
+      "word": "चान्नखत्रीयानकत्तलगुजरानलोंदीबोबिया",
+      "frequency": 1,
+      "codepoint_length": 35,
+      "grapheme_length": 18
+    }
+  ],
+  "codepoint_vs_grapheme_examples": [
+    {
+      "word": "पहाड़ी",
+      "frequency": 642,
+      "codepoint_length": 6,
+      "grapheme_length": 3,
+      "graphemes": [
+        "प",
+        "हा",
+        "ड़ी"
+      ]
+    },
+    {
+      "word": "क्षेत्रों",
+      "frequency": 4499,
+      "codepoint_length": 9,
+      "grapheme_length": 2,
+      "graphemes": [
+        "क्षे",
+        "त्रों"
+      ]
+    },
+    {
+      "word": "सामान्य",
+      "frequency": 1817,
+      "codepoint_length": 7,
+      "grapheme_length": 3,
+      "graphemes": [
+        "सा",
+        "मा",
+        "न्य"
+      ]
+    },
+    {
+      "word": "डिग्री",
+      "frequency": 1018,
+      "codepoint_length": 6,
+      "grapheme_length": 2,
+      "graphemes": [
+        "डि",
+        "ग्री"
+      ]
+    },
+    {
+      "word": "ट्रेनें",
+      "frequency": 144,
+      "codepoint_length": 7,
+      "grapheme_length": 2,
+      "graphemes": [
+        "ट्रे",
+        "नें"
+      ]
+    },
+    {
+      "word": "राष्ट्रीय",
+      "frequency": 8432,
+      "codepoint_length": 9,
+      "grapheme_length": 3,
+      "graphemes": [
+        "रा",
+        "ष्ट्री",
+        "य"
+      ]
+    },
+    {
+      "word": "राजधानी",
+      "frequency": 2306,
+      "codepoint_length": 7,
+      "grapheme_length": 4,
+      "graphemes": [
+        "रा",
+        "ज",
+        "धा",
+        "नी"
+      ]
+    },
+    {
+      "word": "सर्दी",
+      "frequency": 135,
+      "codepoint_length": 5,
+      "grapheme_length": 2,
+      "graphemes": [
+        "स",
+        "र्दी"
+      ]
+    },
+    {
+      "word": "न्यूनतम",
+      "frequency": 716,
+      "codepoint_length": 7,
+      "grapheme_length": 4,
+      "graphemes": [
+        "न्यू",
+        "न",
+        "त",
+        "म"
+      ]
+    },
+    {
+      "word": "सेल्सियस",
+      "frequency": 285,
+      "codepoint_length": 8,
+      "grapheme_length": 4,
+      "graphemes": [
+        "से",
+        "ल्सि",
+        "य",
+        "स"
+      ]
+    },
+    {
+      "word": "रिकॉर्ड",
+      "frequency": 868,
+      "codepoint_length": 7,
+      "grapheme_length": 3,
+      "graphemes": [
+        "रि",
+        "कॉ",
+        "र्ड"
+      ]
+    },
+    {
+      "word": "ज्यादा",
+      "frequency": 4723,
+      "codepoint_length": 6,
+      "grapheme_length": 2,
+      "graphemes": [
+        "ज्या",
+        "दा"
+      ]
+    },
+    {
+      "word": "हल्का",
+      "frequency": 108,
+      "codepoint_length": 5,
+      "grapheme_length": 2,
+      "graphemes": [
+        "ह",
+        "ल्का"
+      ]
+    },
+    {
+      "word": "ट्रेनों",
+      "frequency": 331,
+      "codepoint_length": 7,
+      "grapheme_length": 2,
+      "graphemes": [
+        "ट्रे",
+        "नों"
+      ]
+    },
+    {
+      "word": "प्रवक्ता",
+      "frequency": 507,
+      "codepoint_length": 8,
+      "grapheme_length": 3,
+      "graphemes": [
+        "प्र",
+        "व",
+        "क्ता"
+      ]
+    },
+    {
+      "word": "उड़ानों",
+      "frequency": 99,
+      "codepoint_length": 7,
+      "grapheme_length": 3,
+      "graphemes": [
+        "उ",
+        "ड़ा",
+        "नों"
+      ]
+    },
+    {
+      "word": "प्रदेश",
+      "frequency": 9704,
+      "codepoint_length": 6,
+      "grapheme_length": 3,
+      "graphemes": [
+        "प्र",
+        "दे",
+        "श"
+      ]
+    },
+    {
+      "word": "हालांकि",
+      "frequency": 3102,
+      "codepoint_length": 7,
+      "grapheme_length": 3,
+      "graphemes": [
+        "हा",
+        "लां",
+        "कि"
+      ]
+    },
+    {
+      "word": "क्षेत्र",
+      "frequency": 16118,
+      "codepoint_length": 7,
+      "grapheme_length": 2,
+      "graphemes": [
+        "क्षे",
+        "त्र"
+      ]
+    },
+    {
+      "word": "पहाड़ियों",
+      "frequency": 210,
+      "codepoint_length": 9,
+      "grapheme_length": 4,
+      "graphemes": [
+        "प",
+        "हा",
+        "ड़ि",
+        "यों"
+      ]
+    }
+  ]
+}

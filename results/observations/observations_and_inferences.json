@@ -1,0 +1,65 @@
+[
+  {
+    "experiment": "1. Initial vs Cleaned Type-Token & Vocabulary Analysis",
+    "objective": "Quantify token count, vocabulary size, type-token ratio (TTR), and rare-word prevalence before and after Hindi-specific cleaning.",
+    "actual_result": "Raw corpus: 11,124,423 tokens, 258,557 types (TTR=0.02324, hapax=144,776 or 55.99%). Cleaned word corpus: 9,097,337 tokens, 210,092 types (TTR=0.02309, hapax=117,267 or 55.82%).",
+    "observation": "Over 55.8% of unique Hindi word types occur only once (hapax legomena), and 80.9% occur at most 5 times, even after removing 48,465 noisy/non-Hindi/punctuation types.",
+    "inference": "Hindi's rich inflectional and derivational morphology (gender, number, case postpositions, and compound forms) creates a heavy long tail of valid low-frequency word types alongside named entities.",
+    "limitation": "Surface-form tokenization treats inflected variants (e.g., सड़क, सड़कें, सड़कों) as distinct types; lemmatization or subword tokenization is deferred to Phase 2.",
+    "implication": "Frequency-based pruning in Phase 2 must be conservative (or use subword/FastText models) so rare civic-domain terms and local place names are not lost."
+  },
+  {
+    "experiment": "2. Vocabulary Coverage Analysis",
+    "objective": "Determine the minimum number of frequent word types needed to cover 10% to 100% of corpus tokens.",
+    "actual_result": "In the cleaned corpus, 204 types (0.097% of vocabulary) cover 50% of tokens; 2,592 types (1.23%) cover 80%; 20,516 types (9.77%) cover 95%; 119,119 types (56.70%) are required for 99% coverage.",
+    "observation": "A tiny core of Hindi postpositions, auxiliary verbs, and conjunctions (के, में, है, की, और, को, से, का) dominates token volume, while reaching 99% coverage demands nearly 6x the vocabulary of 95%.",
+    "inference": "A compact vocabulary (~20k-25k words) captures 95% of general grammatical structure, but the remaining 5% carries high semantic specificity (domain nouns, infrastructure terms, proper nouns).",
+    "limitation": "Coverage is measured on unlemmatized word types; subword units (BPE/Unigram) in later phases would shift this curve.",
+    "implication": "Do not remove stopwords from the LM corpus, and pair a ~25k-50k word vocabulary with subword or character n-gram representations (FastText) in Phase 2."
+  },
+  {
+    "experiment": "3. Multi-Stage Preprocessing & Audit",
+    "objective": "Measure the exact token and document impact of each cleaning stage while preserving Devanagari linguistic features.",
+    "actual_result": "Stage 1 (HTML/Unicode/Control) removed 170,270 tokens (1.53%); Stage 2 (Web/Emojis/Boilerplate) removed 17,431 (0.16%); Stage 3 (Script filter) removed 9,016 (0.08%); Stage 4 (Deduplication) removed 682,423 (6.24%); Stage 5 (Word-only filter) removed 1,147,946 punctuation/numeral/non-Hindi tokens (11.20%).",
+    "observation": "Deduplication (6.24%) and punctuation/numeral separation (11.20%) account for the largest token reductions, while preserving 10,245,283 tokens in the LM/NER corpus.",
+    "inference": "Maintaining dual variants (LM/NER corpus with punctuation & numerals vs Word-Analysis corpus) prevents destructive information loss for future NER and grievance urgency detection.",
+    "limitation": "Exact SHA-256 deduplication catches identical documents/lines but not fuzzy near-duplicates; near-duplicate MinHash/semantic deduplication belongs to Phase 2.",
+    "implication": "Document-level train/val/test splits created after deduplication prevent cross-split leakage."
+  },
+  {
+    "experiment": "4. Hindi Sentence Segmentation & Length Analysis",
+    "objective": "Evaluate Hindi-specific sentence segmentation and characterize sentence length distributions across domains.",
+    "actual_result": "Segmented 481,017 sentences (gold F1=0.9982, P=1.0000, R=0.9963). Overall mean=18.91 words, median=16.0, mode=13, p95=45.0. Civic sentences average 25.13 words (median 22.0) vs 16.95 (median 14.0) for general Hindi.",
+    "observation": "Civic/governance sentences are 48% longer on average than general Hindi sentences, and 12.9% of all sentences are short (1-5 words, often titles/list items).",
+    "inference": "Official governance and grievance texts use complex, multi-clause formal structures with embedded dates, schemes, and departmental references.",
+    "limitation": "Rare uncatalogued abbreviations or missing spaces after purn viram (।) can still cause under-segmentation.",
+    "implication": "Sequence models in Phase 2+ should support max sequence lengths of at least 64-128 tokens to cover >95% of civic sentences without truncation."
+  },
+  {
+    "experiment": "5. Word Length Analysis (Code Points vs Graphemes)",
+    "objective": "Compare Python len() (Unicode code points) against visually perceived Unicode extended grapheme clusters (\\X).",
+    "actual_result": "Token-weighted mean length is 4.2222 code points vs 2.3582 graphemes (1.79x ratio). Type-weighted mean length is 7.4206 code points vs 4.0289 graphemes (1.84x ratio).",
+    "observation": "Code-point length systematically overestimates Hindi word length by ~80% compared to grapheme clusters due to matras, halant conjuncts, anusvara, chandrabindu, and nukta.",
+    "inference": "Character-level CNNs, edit-distance metrics, or length-based heuristics for Hindi must operate on grapheme clusters (or Unicode-aware subwords) rather than raw code points.",
+    "limitation": "Upstream corpora that strip hyphens (e.g., साथसाथ, विचारविमर्श in PIB) artificially inflate max word length (up to 69 graphemes).",
+    "implication": "Phase 2 preprocessing for citizen complaints should inspect joined/unspaced words and preserve hyphenation."
+  },
+  {
+    "experiment": "6. Zipf's Law & Heaps' Law",
+    "objective": "Test whether the cleaned Hindi corpus obeys empirical Zipf and Heaps scaling laws.",
+    "actual_result": "Zipf OLS (top 50k ranks): slope=-1.4666, R²=0.9859 (mid-range 10-10k: slope=-1.1812, R²=0.9858). Heaps' Law: OLS log-log K=2.3538, β=0.6983 (R²=0.9680); NLS K=0.0499, β=0.9479 (R²=0.9817).",
+    "observation": "Rank-frequency follows a strong power law (R² > 0.985) with a steeper tail than -1.0, and vocabulary continues growing robustly at 9.1M tokens.",
+    "inference": "Hindi's morphological productivity and multi-source domain diversity prevent vocabulary saturation at 9M tokens.",
+    "limitation": "NLS fit can overweight large-N points relative to log-log OLS; both are reported for transparency.",
+    "implication": "Expanding civic grievance data in Phase 2 will continue introducing new domain-specific compound and entity types."
+  },
+  {
+    "experiment": "7. Domain Comparison: General vs Civic-Governance Hindi",
+    "objective": "Assess whether civic/governance Hindi contributes distinct vocabulary and structural patterns compared to general Hindi.",
+    "actual_result": "General: 6.20M tokens, 182,213 types. Civic: 2.90M tokens, 61,018 types. Jaccard overlap=0.1577, with 27,879 civic-only types. Civic keyword density (per 10k tokens) is higher across all 6 grievance categories (e.g., sanitation 14.69 vs 2.62; electricity 20.21 vs 7.16; administration 102.54 vs 39.62).",
+    "observation": "While 98.03% of civic token occurrences use words present in the general vocabulary, 45.7% of civic word types (27,879 / 61,018) are unique to the civic corpus.",
+    "inference": "Combining general Hindi (for syntactic fluency) with civic-domain Hindi (for infrastructure, utility, and administrative terminology) is essential for downstream grievance intelligence.",
+    "limitation": "PIB releases represent formal administrative Hindi rather than informal citizen-written complaints; real citizen complaint phrasing will be noisier.",
+    "implication": "Phase 2 should fine-tune/adapt models trained on this combined corpus using authentic citizen complaint text."
+  }
+]

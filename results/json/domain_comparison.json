@@ -1,0 +1,598 @@
+{
+  "general": {
+    "total_tokens": 6200161,
+    "unique_types": 182213,
+    "type_token_ratio": 0.029388,
+    "avg_word_length_graphemes": 2.3216,
+    "sentence_stats": {
+      "total_sentences": 365743,
+      "min_length": 1,
+      "max_length": 1115,
+      "mean": 16.9522,
+      "median": 14.0,
+      "mode": 1,
+      "mode_count": 17732,
+      "std_dev": 16.0497,
+      "variance": 257.5942,
+      "p25": 8.0,
+      "p75": 22.0,
+      "p90": 32.0,
+      "p95": 41.0
+    },
+    "top_25_words": [
+      {
+        "rank": 1,
+        "word": "के",
+        "freq": 271606,
+        "per_10k": 438.0628
+      },
+      {
+        "rank": 2,
+        "word": "में",
+        "freq": 209983,
+        "per_10k": 338.6735
+      },
+      {
+        "rank": 3,
+        "word": "है",
+        "freq": 180600,
+        "per_10k": 291.2828
+      },
+      {
+        "rank": 4,
+        "word": "की",
+        "freq": 155572,
+        "per_10k": 250.9161
+      },
+      {
+        "rank": 5,
+        "word": "से",
+        "freq": 113760,
+        "per_10k": 183.4791
+      },
+      {
+        "rank": 6,
+        "word": "को",
+        "freq": 106431,
+        "per_10k": 171.6584
+      },
+      {
+        "rank": 7,
+        "word": "और",
+        "freq": 100346,
+        "per_10k": 161.8442
+      },
+      {
+        "rank": 8,
+        "word": "का",
+        "freq": 98413,
+        "per_10k": 158.7265
+      },
+      {
+        "rank": 9,
+        "word": "ने",
+        "freq": 74098,
+        "per_10k": 119.5098
+      },
+      {
+        "rank": 10,
+        "word": "हैं",
+        "freq": 65954,
+        "per_10k": 106.3747
+      },
+      {
+        "rank": 11,
+        "word": "पर",
+        "freq": 65622,
+        "per_10k": 105.8392
+      },
+      {
+        "rank": 12,
+        "word": "कि",
+        "freq": 47859,
+        "per_10k": 77.1899
+      },
+      {
+        "rank": 13,
+        "word": "भी",
+        "freq": 47334,
+        "per_10k": 76.3432
+      },
+      {
+        "rank": 14,
+        "word": "एक",
+        "freq": 45840,
+        "per_10k": 73.9336
+      },
+      {
+        "rank": 15,
+        "word": "लिए",
+        "freq": 36534,
+        "per_10k": 58.9243
+      },
+      {
+        "rank": 16,
+        "word": "इस",
+        "freq": 34969,
+        "per_10k": 56.4001
+      },
+      {
+        "rank": 17,
+        "word": "किया",
+        "freq": 33840,
+        "per_10k": 54.5792
+      },
+      {
+        "rank": 18,
+        "word": "कर",
+        "freq": 29508,
+        "per_10k": 47.5923
+      },
+      {
+        "rank": 19,
+        "word": "गया",
+        "freq": 28918,
+        "per_10k": 46.6407
+      },
+      {
+        "rank": 20,
+        "word": "नहीं",
+        "freq": 28779,
+        "per_10k": 46.4165
+      },
+      {
+        "rank": 21,
+        "word": "था",
+        "freq": 28301,
+        "per_10k": 45.6456
+      },
+      {
+        "rank": 22,
+        "word": "यह",
+        "freq": 27419,
+        "per_10k": 44.223
+      },
+      {
+        "rank": 23,
+        "word": "ही",
+        "freq": 26639,
+        "per_10k": 42.965
+      },
+      {
+        "rank": 24,
+        "word": "हो",
+        "freq": 24053,
+        "per_10k": 38.7942
+      },
+      {
+        "rank": 25,
+        "word": "करने",
+        "freq": 20893,
+        "per_10k": 33.6975
+      }
+    ]
+  },
+  "civic_governance": {
+    "total_tokens": 2897176,
+    "unique_types": 61018,
+    "type_token_ratio": 0.021061,
+    "avg_word_length_graphemes": 2.4364,
+    "sentence_stats": {
+      "total_sentences": 115274,
+      "min_length": 1,
+      "max_length": 480,
+      "mean": 25.133,
+      "median": 22.0,
+      "mode": 18,
+      "mode_count": 4789,
+      "std_dev": 15.5983,
+      "variance": 243.3055,
+      "p25": 15.0,
+      "p75": 31.0,
+      "p90": 43.0,
+      "p95": 53.0
+    },
+    "top_25_words": [
+      {
+        "rank": 1,
+        "word": "के",
+        "freq": 151397,
+        "per_10k": 522.5675
+      },
+      {
+        "rank": 2,
+        "word": "में",
+        "freq": 92642,
+        "per_10k": 319.7666
+      },
+      {
+        "rank": 3,
+        "word": "की",
+        "freq": 80018,
+        "per_10k": 276.1931
+      },
+      {
+        "rank": 4,
+        "word": "है",
+        "freq": 67871,
+        "per_10k": 234.2661
+      },
+      {
+        "rank": 5,
+        "word": "और",
+        "freq": 63463,
+        "per_10k": 219.0512
+      },
+      {
+        "rank": 6,
+        "word": "को",
+        "freq": 56261,
+        "per_10k": 194.1926
+      },
+      {
+        "rank": 7,
+        "word": "से",
+        "freq": 45561,
+        "per_10k": 157.26
+      },
+      {
+        "rank": 8,
+        "word": "का",
+        "freq": 44092,
+        "per_10k": 152.1896
+      },
+      {
+        "rank": 9,
+        "word": "ने",
+        "freq": 34203,
+        "per_10k": 118.0563
+      },
+      {
+        "rank": 10,
+        "word": "लिए",
+        "freq": 32672,
+        "per_10k": 112.7719
+      },
+      {
+        "rank": 11,
+        "word": "पर",
+        "freq": 29906,
+        "per_10k": 103.2247
+      },
+      {
+        "rank": 12,
+        "word": "कि",
+        "freq": 24986,
+        "per_10k": 86.2426
+      },
+      {
+        "rank": 13,
+        "word": "किया",
+        "freq": 21258,
+        "per_10k": 73.3749
+      },
+      {
+        "rank": 14,
+        "word": "हैं",
+        "freq": 19956,
+        "per_10k": 68.8809
+      },
+      {
+        "rank": 15,
+        "word": "करने",
+        "freq": 18750,
+        "per_10k": 64.7182
+      },
+      {
+        "rank": 16,
+        "word": "इस",
+        "freq": 17733,
+        "per_10k": 61.2079
+      },
+      {
+        "rank": 17,
+        "word": "भी",
+        "freq": 17663,
+        "per_10k": 60.9663
+      },
+      {
+        "rank": 18,
+        "word": "एक",
+        "freq": 17243,
+        "per_10k": 59.5166
+      },
+      {
+        "rank": 19,
+        "word": "एवं",
+        "freq": 16353,
+        "per_10k": 56.4446
+      },
+      {
+        "rank": 20,
+        "word": "श्री",
+        "freq": 16130,
+        "per_10k": 55.6749
+      },
+      {
+        "rank": 21,
+        "word": "भारत",
+        "freq": 15935,
+        "per_10k": 55.0018
+      },
+      {
+        "rank": 22,
+        "word": "कहा",
+        "freq": 14522,
+        "per_10k": 50.1247
+      },
+      {
+        "rank": 23,
+        "word": "मंत्रालय",
+        "freq": 10957,
+        "per_10k": 37.8196
+      },
+      {
+        "rank": 24,
+        "word": "यह",
+        "freq": 10703,
+        "per_10k": 36.9429
+      },
+      {
+        "rank": 25,
+        "word": "गया",
+        "freq": 10496,
+        "per_10k": 36.2284
+      }
+    ]
+  },
+  "overlap": {
+    "shared_types": 33139,
+    "union_types": 210092,
+    "civic_only_types": 27879,
+    "general_only_types": 149074,
+    "jaccard_similarity": 0.157736,
+    "civic_token_coverage_by_general_vocab": 98.0308
+  },
+  "top_distinctive_civic_words": [
+    {
+      "word": "साथसाथ",
+      "civic_freq": 1145,
+      "general_freq": 1,
+      "civic_per_10k": 3.9521,
+      "general_per_10k": 0.0016,
+      "enrichment_ratio": 341.184
+    },
+    {
+      "word": "विचारविमर्श",
+      "civic_freq": 560,
+      "general_freq": 1,
+      "civic_per_10k": 1.9329,
+      "general_per_10k": 0.0016,
+      "enrichment_ratio": 167.307
+    },
+    {
+      "word": "आदानप्रदान",
+      "civic_freq": 457,
+      "general_freq": 0,
+      "civic_per_10k": 1.5774,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 158.74
+    },
+    {
+      "word": "बीसीएम",
+      "civic_freq": 437,
+      "general_freq": 0,
+      "civic_per_10k": 1.5084,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 151.837
+    },
+    {
+      "word": "जम्मूकश्मीर",
+      "civic_freq": 352,
+      "general_freq": 0,
+      "civic_per_10k": 1.215,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 122.498
+    },
+    {
+      "word": "अलगअलग",
+      "civic_freq": 363,
+      "general_freq": 1,
+      "civic_per_10k": 1.2529,
+      "general_per_10k": 0.0016,
+      "enrichment_ratio": 108.754
+    },
+    {
+      "word": "संग्रहण",
+      "civic_freq": 1640,
+      "general_freq": 27,
+      "civic_per_10k": 5.6607,
+      "general_per_10k": 0.0435,
+      "enrichment_ratio": 105.901
+    },
+    {
+      "word": "बहुतबहुत",
+      "civic_freq": 289,
+      "general_freq": 0,
+      "civic_per_10k": 0.9975,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 100.752
+    },
+    {
+      "word": "जलाशयों",
+      "civic_freq": 1144,
+      "general_freq": 21,
+      "civic_per_10k": 3.9487,
+      "general_per_10k": 0.0339,
+      "enrichment_ratio": 90.236
+    },
+    {
+      "word": "कल्याणमंत्रालय",
+      "civic_freq": 177,
+      "general_freq": 0,
+      "civic_per_10k": 0.6109,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 62.094
+    },
+    {
+      "word": "हितधारकों",
+      "civic_freq": 536,
+      "general_freq": 13,
+      "civic_per_10k": 1.8501,
+      "general_per_10k": 0.021,
+      "enrichment_ratio": 60.066
+    },
+    {
+      "word": "पहलों",
+      "civic_freq": 449,
+      "general_freq": 11,
+      "civic_per_10k": 1.5498,
+      "general_per_10k": 0.0177,
+      "enrichment_ratio": 56.226
+    },
+    {
+      "word": "नवीकरणीय",
+      "civic_freq": 473,
+      "general_freq": 13,
+      "civic_per_10k": 1.6326,
+      "general_per_10k": 0.021,
+      "enrichment_ratio": 53.044
+    },
+    {
+      "word": "मंत्रिमण्डल",
+      "civic_freq": 413,
+      "general_freq": 11,
+      "civic_per_10k": 1.4255,
+      "general_per_10k": 0.0177,
+      "enrichment_ratio": 51.747
+    },
+    {
+      "word": "सामाजिकआर्थिक",
+      "civic_freq": 135,
+      "general_freq": 0,
+      "civic_per_10k": 0.466,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 47.597
+    },
+    {
+      "word": "एनडीएमए",
+      "civic_freq": 155,
+      "general_freq": 1,
+      "civic_per_10k": 0.535,
+      "general_per_10k": 0.0016,
+      "enrichment_ratio": 46.931
+    },
+    {
+      "word": "अपनेअपने",
+      "civic_freq": 133,
+      "general_freq": 0,
+      "civic_per_10k": 0.4591,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 46.907
+    },
+    {
+      "word": "सीसीईए",
+      "civic_freq": 169,
+      "general_freq": 2,
+      "civic_per_10k": 0.5833,
+      "general_per_10k": 0.0032,
+      "enrichment_ratio": 44.862
+    },
+    {
+      "word": "महोदय",
+      "civic_freq": 920,
+      "general_freq": 38,
+      "civic_per_10k": 3.1755,
+      "general_per_10k": 0.0613,
+      "enrichment_ratio": 44.685
+    },
+    {
+      "word": "दिव्यांगजनों",
+      "civic_freq": 206,
+      "general_freq": 4,
+      "civic_per_10k": 0.711,
+      "general_per_10k": 0.0065,
+      "enrichment_ratio": 43.828
+    },
+    {
+      "word": "करीबकरीब",
+      "civic_freq": 122,
+      "general_freq": 0,
+      "civic_per_10k": 0.4211,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 43.11
+    },
+    {
+      "word": "मंत्रिमण्डलीय",
+      "civic_freq": 117,
+      "general_freq": 0,
+      "civic_per_10k": 0.4038,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 41.384
+    },
+    {
+      "word": "ण",
+      "civic_freq": 705,
+      "general_freq": 31,
+      "civic_per_10k": 2.4334,
+      "general_per_10k": 0.05,
+      "enrichment_ratio": 40.724
+    },
+    {
+      "word": "आईएफएफआई",
+      "civic_freq": 134,
+      "general_freq": 1,
+      "civic_per_10k": 0.4625,
+      "general_per_10k": 0.0016,
+      "enrichment_ratio": 40.689
+    },
+    {
+      "word": "उपराष्ट्रपति",
+      "civic_freq": 1689,
+      "general_freq": 83,
+      "civic_per_10k": 5.8298,
+      "general_per_10k": 0.1339,
+      "enrichment_ratio": 40.592
+    },
+    {
+      "word": "आईएसए",
+      "civic_freq": 132,
+      "general_freq": 1,
+      "civic_per_10k": 0.4556,
+      "general_per_10k": 0.0016,
+      "enrichment_ratio": 40.095
+    },
+    {
+      "word": "भाइयो",
+      "civic_freq": 155,
+      "general_freq": 3,
+      "civic_per_10k": 0.535,
+      "general_per_10k": 0.0048,
+      "enrichment_ratio": 36.729
+    },
+    {
+      "word": "समयसमय",
+      "civic_freq": 120,
+      "general_freq": 1,
+      "civic_per_10k": 0.4142,
+      "general_per_10k": 0.0016,
+      "enrichment_ratio": 36.528
+    },
+    {
+      "word": "उद्यमिता",
+      "civic_freq": 305,
+      "general_freq": 12,
+      "civic_per_10k": 1.0527,
+      "general_per_10k": 0.0194,
+      "enrichment_ratio": 36.204
+    },
+    {
+      "word": "समझौताज्ञापन",
+      "civic_freq": 101,
+      "general_freq": 0,
+      "civic_per_10k": 0.3486,
+      "general_per_10k": 0.0,
+      "enrichment_ratio": 35.862
+    }
+  ]
+}

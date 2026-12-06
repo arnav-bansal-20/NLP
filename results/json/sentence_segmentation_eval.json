@@ -1,0 +1,24 @@
+{
+  "total_passages": 115,
+  "total_gold_sentences": 271,
+  "exact_passage_matches": 114,
+  "true_positives": 270,
+  "false_positives": 0,
+  "false_negatives": 1,
+  "precision": 1.0,
+  "recall": 0.9963,
+  "f1_score": 0.9982,
+  "sample_failures": [
+    {
+      "id": "g_15",
+      "text": "सरकार ने स्वच्छ भारत मिशन शुरू किया. इसके तहत गांवों में शौचालय बनाए गए.",
+      "expected": [
+        "सरकार ने स्वच्छ भारत मिशन शुरू किया.",
+        "इसके तहत गांवों में शौचालय बनाए गए."
+      ],
+      "predicted": [
+        "सरकार ने स्वच्छ भारत मिशन शुरू किया. इसके तहत गांवों में शौचालय बनाए गए."
+      ]
+    }
+  ]
+}

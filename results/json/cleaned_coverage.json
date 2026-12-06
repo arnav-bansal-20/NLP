@@ -1,0 +1,77 @@
+{
+  "prefix": "cleaned",
+  "total_tokens": 9097337,
+  "unique_types": 210092,
+  "coverage_thresholds": [
+    {
+      "target_coverage_pct": 10,
+      "min_word_types": 3,
+      "pct_of_vocabulary": 0.0014,
+      "cumulative_tokens": 974099,
+      "actual_coverage_pct": 10.7075
+    },
+    {
+      "target_coverage_pct": 20,
+      "min_word_types": 8,
+      "pct_of_vocabulary": 0.0038,
+      "cumulative_tokens": 1838016,
+      "actual_coverage_pct": 20.2039
+    },
+    {
+      "target_coverage_pct": 25,
+      "min_word_types": 14,
+      "pct_of_vocabulary": 0.0067,
+      "cumulative_tokens": 2334803,
+      "actual_coverage_pct": 25.6647
+    },
+    {
+      "target_coverage_pct": 50,
+      "min_word_types": 204,
+      "pct_of_vocabulary": 0.0971,
+      "cumulative_tokens": 4551403,
+      "actual_coverage_pct": 50.0301
+    },
+    {
+      "target_coverage_pct": 75,
+      "min_word_types": 1662,
+      "pct_of_vocabulary": 0.7911,
+      "cumulative_tokens": 6823330,
+      "actual_coverage_pct": 75.0036
+    },
+    {
+      "target_coverage_pct": 80,
+      "min_word_types": 2592,
+      "pct_of_vocabulary": 1.2337,
+      "cumulative_tokens": 7278121,
+      "actual_coverage_pct": 80.0028
+    },
+    {
+      "target_coverage_pct": 90,
+      "min_word_types": 7996,
+      "pct_of_vocabulary": 3.806,
+      "cumulative_tokens": 8187645,
+      "actual_coverage_pct": 90.0005
+    },
+    {
+      "target_coverage_pct": 95,
+      "min_word_types": 20516,
+      "pct_of_vocabulary": 9.7652,
+      "cumulative_tokens": 8642483,
+      "actual_coverage_pct": 95.0001
+    },
+    {
+      "target_coverage_pct": 99,
+      "min_word_types": 119119,
+      "pct_of_vocabulary": 56.6985,
+      "cumulative_tokens": 9006364,
+      "actual_coverage_pct": 99.0
+    },
+    {
+      "target_coverage_pct": 100,
+      "min_word_types": 210092,
+      "pct_of_vocabulary": 100.0,
+      "cumulative_tokens": 9097337,
+      "actual_coverage_pct": 100.0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+requirement_id,requirement,status,evidence,issue_identified,corrective_action
+1,Selection of an Indian language other than English,PASS,"config.yaml (language: hi, script: Devanagari); 100% Hindi corpus",None,None
+2,Collection of a large Hindi text corpus,PASS,"data/raw/ (5 real datasets: IndicCorpV2, Wikipedia, Wikisource, Hindi News, PIB Hindi); 11.12M raw tokens",PIB releases are formal governance prose rather than citizen complaints,Documented explicitly as domain limitation; no synthetic data fabricated
+3,Conversion of collected data into plain text,PASS,"src/text_extraction.py; data/extracted/extracted_corpus.jsonl (171,908 docs)",csv.field_size_limit exceeded on large news articles during initial run,Set csv.field_size_limit to 10M bytes in src/text_extraction.py
+4,Removal of HTML/XML tags headers and unnecessary metadata,PASS,"src/text_extraction.py (lxml, mwparserfromhell, BeautifulSoup) & src/preprocessing.py Stage 1-2",None,None
+5,Verification of file formats using Unix file command,PASS,"scripts/verify_corpus.sh; results/json/format_verification_report.json",None,None
+6,UTF-8 encoding verification and conversion where required,PASS,"src/format_verification.py (verify_utf8_file, iconv UTF-16 support)",bom_stripped flag was False when utf-8-sig stripped BOM automatically,Fixed bom_stripped detection in src/format_verification.py
+7,CRLF-to-LF conversion where required,PASS,"hindi_news.csv CRLF converted to LF in data/intermediate/hindi_news.csv",None,None
+8,Initial type-token analysis,PASS,"results/json/raw_type_token_statistics.json (11,124,423 tokens, 258,557 types, TTR=0.023242)",None,None
+9,Counting total tokens and unique word types,PASS,"Verified sum(freq)==total_tokens and row_count==unique_types for raw and cleaned",None,None
+10,Word frequency calculation and descending frequency sorting,PASS,"results/csv/raw_word_frequencies.csv & cleaned_word_frequencies.csv (verified monotonic descending)",None,None
+11,Coverage analysis at 10% 25% 50% 90% and 95%,PASS,"results/csv/raw_coverage.csv & cleaned_coverage.csv (10,20,25,50,75,80,90,95,99,100%)",None,None
+12,Identification of corpus noise,PASS,"results/json/raw_noise_breakdown.json (8.77% punct, 2.28% numerals, 1.14% non-Hindi, PIB joined compounds)",None,None
+13,Hindi-specific corpus cleaning,PASS,"src/preprocessing.py; dual variants (cleaned_lm_corpus.jsonl 10.25M tokens & cleaned_word_corpus.txt 9.10M tokens)",None,None
+14,Repeated type-token and coverage analysis after cleaning,PASS,"results/json/cleaned_type_token_statistics.json & cleaned_coverage.json",None,None
+15,Comparison of raw and cleaned corpus results,PASS,"results/json/before_after_comparison.json & results/figures/before_vs_after_cleaning.png",None,None
+16,Hindi sentence segmentation,PARTIAL,"src/sentence_segmentation.py; F1=0.9982 on 271-sent crafted gold suite; 220-passage real-corpus sample prepared","sentence_boundary_gold.jsonl is author-crafted rather than independent human annotation of real corpus","Prepared data/validation/sentence_annotation_sample_220.jsonl for human verification; marked PARTIAL"
+17,Sentences arranged one per line,PASS,"data/processed/hindi_sentences.txt (481,017 sentences, 1 per line, valid UTF-8)",None,None
+18,Sentence length analysis,PASS,"results/json/sentence_length_stats.json (mean=18.91, median=16.0, mode=13, p95=45.0) & domain comparison",None,None
+19,Word length analysis,PASS,"results/json/cleaned_word_length_stats.json (code points vs graphemes, type vs token)",None,None
+20,Appropriate graphs and visualizations,PASS,"results/figures/ (12 high-DPI PNGs with Devanagari font Kohinoor/Devanagari Sangam)",None,None
+21,Critical observations based on actual experimental outputs,PASS,"results/observations/observations_and_inferences.json (grounded in observed numbers)",None,None
+22,Meaningful linguistic inferences,PASS,"results/observations/observations_and_inferences.json & report/Phase_1_Report.md",None,None
+23,Detailed Phase 1 academic report,PASS,"report/Phase_1_Report.md & report/Phase_1_Report.pdf (1,417.1 KB with tables, formulas, figures)",None,None
+24,Preservation of processed corpus for subsequent phases,PASS,"data/processed/splits/{train,val,test}.jsonl (verified zero leakage across splits)",None,None

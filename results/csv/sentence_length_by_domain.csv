@@ -1,0 +1,3 @@
+domain,total_sentences,min_length,max_length,mean,median,mode,mode_count,std_dev,variance,p25,p75,p90,p95
+general,365743,1,1115,16.9522,14.0,1,17732,16.0497,257.5942,8.0,22.0,32.0,41.0
+civic_governance,115274,1,480,25.133,22.0,18,4789,15.5983,243.3055,15.0,31.0,43.0,53.0

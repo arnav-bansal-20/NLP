@@ -1,0 +1,6 @@
+cleaning_operation,tokens_before,tokens_after,tokens_removed,percentage_removed,docs_before,docs_after,reason_for_cleaning
+1. HTML/Unicode/Control Normalization,11124423,10954153,170270,1.5306,171908,170599,"Strip HTML/XML tags, BOM, zero-width & control chars, apply NFC, fix orphaned Devanagari marks"
+"2. Web Noise, Emojis & Boilerplate Removal",10954153,10936722,17431,0.1591,170599,167366,"Remove URLs, emails, @mentions, #hashtags, emojis, repeated punctuation, and boilerplate headers"
+3. Language & Script Filtering,10936722,10927706,9016,0.0824,167366,167147,Filter out non-Hindi / low-Devanagari-ratio documents (<40% Devanagari) and ultra-short fragments
+4. Document & Sentence Deduplication,10927706,10245283,682423,6.2449,167147,166826,Remove exact duplicate documents and duplicate sentences within/across documents
+"5. Word-Analysis Filtering (Non-Hindi, Numerals, Punctuation)",10245283,9097337,1147946,11.2046,166826,166826,"Exclude punctuation, Arabic/Devanagari numerals, and non-Hindi tokens for pure vocabulary analysis"

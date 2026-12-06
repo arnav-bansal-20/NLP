@@ -1,0 +1,57 @@
+# CivicLens Phase 1 Configuration
+
+project:
+  name: "CivicLens: Context-Aware Hindi Public Grievance Intelligence System"
+  phase: 1
+  language: "hi"
+  script: "Devanagari"
+  random_seed: 42
+
+paths:
+  raw_dir: "data/raw"
+  extracted_dir: "data/extracted"
+  intermediate_dir: "data/intermediate"
+  processed_dir: "data/processed"
+  metadata_dir: "data/metadata"
+  validation_dir: "data/validation"
+  results_dir: "results"
+  csv_dir: "results/csv"
+  json_dir: "results/json"
+  figures_dir: "results/figures"
+  logs_dir: "results/logs"
+  observations_dir: "results/observations"
+  report_dir: "report"
+
+corpus:
+  # Target at least 5-10M tokens; configurable limits per source
+  target_total_tokens: 8000000
+  general_target_tokens: 6000000
+  civic_target_tokens: 2500000
+  min_doc_chars: 30
+  chunk_size_lines: 50000
+
+preprocessing:
+  unicode_normalization: "NFC"
+  min_devanagari_ratio: 0.40
+  preserve_punctuation_in_lm_corpus: true
+  remove_duplicate_docs: true
+  remove_duplicate_sentences: true
+
+analysis:
+  top_k_words: [10, 25, 50, 100, 500]
+  coverage_thresholds: [10, 20, 25, 50, 75, 80, 90, 95, 99, 100]
+  corpus_size_samples: [10000, 50000, 100000, 500000, 1000000, 5000000]
+  vocabulary_growth_step: 100000
+  sentence_validation_sample_size: 250
+  split_ratios:
+    train: 0.80
+    val: 0.10
+    test: 0.10
+
+visualization:
+  dpi: 300
+  devanagari_font_paths:
+    - "/System/Library/Fonts/Kohinoor.ttc"
+    - "/System/Library/Fonts/Supplemental/Devanagari Sangam MN.ttc"
+    - "/System/Library/Fonts/Supplemental/DevanagariMT.ttc"
+    - "/Library/Fonts/NotoSansDevanagari-Regular.ttf"

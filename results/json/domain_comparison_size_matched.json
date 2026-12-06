@@ -1,0 +1,14 @@
+{
+  "sample_tokens_each": 2500000,
+  "general": {
+    "unique_types": 81548,
+    "ttr": 0.032619,
+    "hapax": 41045
+  },
+  "civic_governance": {
+    "unique_types": 56123,
+    "ttr": 0.022449,
+    "hapax": 26973
+  },
+  "jaccard_overlap_matched": 0.228909
+}

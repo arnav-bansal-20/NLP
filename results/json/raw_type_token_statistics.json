@@ -1,0 +1,236 @@
+{
+  "prefix": "raw",
+  "total_tokens": 11124423,
+  "unique_types": 258557,
+  "type_token_ratio": 0.023242,
+  "hapax_legomena": 144776,
+  "hapax_pct_of_vocab": 55.9938,
+  "dis_legomena": 35005,
+  "dis_pct_of_vocab": 13.5386,
+  "rare_words_le_5": 211040,
+  "rare_pct_of_vocab": 81.6222,
+  "top_k_coverage": {
+    "top_10": {
+      "cumulative_tokens": 2541177,
+      "coverage_pct": 22.8432
+    },
+    "top_25": {
+      "cumulative_tokens": 3570783,
+      "coverage_pct": 32.0986
+    },
+    "top_50": {
+      "cumulative_tokens": 4272100,
+      "coverage_pct": 38.4029
+    },
+    "top_100": {
+      "cumulative_tokens": 4980469,
+      "coverage_pct": 44.7706
+    },
+    "top_500": {
+      "cumulative_tokens": 6812835,
+      "coverage_pct": 61.2421
+    }
+  },
+  "top_25_words": [
+    {
+      "rank": 1,
+      "word": "के",
+      "frequency": 449124,
+      "relative_frequency": 0.04037279,
+      "cumulative_frequency": 449124,
+      "cumulative_coverage_pct": 4.0373
+    },
+    {
+      "rank": 2,
+      "word": "।",
+      "frequency": 396673,
+      "relative_frequency": 0.03565785,
+      "cumulative_frequency": 845797,
+      "cumulative_coverage_pct": 7.6031
+    },
+    {
+      "rank": 3,
+      "word": "में",
+      "frequency": 321814,
+      "relative_frequency": 0.0289286,
+      "cumulative_frequency": 1167611,
+      "cumulative_coverage_pct": 10.4959
+    },
+    {
+      "rank": 4,
+      "word": "है",
+      "frequency": 267063,
+      "relative_frequency": 0.02400691,
+      "cumulative_frequency": 1434674,
+      "cumulative_coverage_pct": 12.8966
+    },
+    {
+      "rank": 5,
+      "word": "की",
+      "frequency": 253599,
+      "relative_frequency": 0.0227966,
+      "cumulative_frequency": 1688273,
+      "cumulative_coverage_pct": 15.1763
+    },
+    {
+      "rank": 6,
+      "word": ",",
+      "frequency": 180786,
+      "relative_frequency": 0.01625127,
+      "cumulative_frequency": 1869059,
+      "cumulative_coverage_pct": 16.8014
+    },
+    {
+      "rank": 7,
+      "word": "को",
+      "frequency": 175180,
+      "relative_frequency": 0.01574733,
+      "cumulative_frequency": 2044239,
+      "cumulative_coverage_pct": 18.3761
+    },
+    {
+      "rank": 8,
+      "word": "और",
+      "frequency": 174901,
+      "relative_frequency": 0.01572225,
+      "cumulative_frequency": 2219140,
+      "cumulative_coverage_pct": 19.9484
+    },
+    {
+      "rank": 9,
+      "word": "से",
+      "frequency": 170683,
+      "relative_frequency": 0.01534309,
+      "cumulative_frequency": 2389823,
+      "cumulative_coverage_pct": 21.4827
+    },
+    {
+      "rank": 10,
+      "word": "का",
+      "frequency": 151354,
+      "relative_frequency": 0.01360556,
+      "cumulative_frequency": 2541177,
+      "cumulative_coverage_pct": 22.8432
+    },
+    {
+      "rank": 11,
+      "word": "ने",
+      "frequency": 119977,
+      "relative_frequency": 0.01078501,
+      "cumulative_frequency": 2661154,
+      "cumulative_coverage_pct": 23.9217
+    },
+    {
+      "rank": 12,
+      "word": "पर",
+      "frequency": 102899,
+      "relative_frequency": 0.00924983,
+      "cumulative_frequency": 2764053,
+      "cumulative_coverage_pct": 24.8467
+    },
+    {
+      "rank": 13,
+      "word": "हैं",
+      "frequency": 92814,
+      "relative_frequency": 0.00834326,
+      "cumulative_frequency": 2856867,
+      "cumulative_coverage_pct": 25.681
+    },
+    {
+      "rank": 14,
+      "word": "कि",
+      "frequency": 81722,
+      "relative_frequency": 0.00734618,
+      "cumulative_frequency": 2938589,
+      "cumulative_coverage_pct": 26.4157
+    },
+    {
+      "rank": 15,
+      "word": "लिए",
+      "frequency": 72927,
+      "relative_frequency": 0.00655558,
+      "cumulative_frequency": 3011516,
+      "cumulative_coverage_pct": 27.0712
+    },
+    {
+      "rank": 16,
+      "word": "भी",
+      "frequency": 70122,
+      "relative_frequency": 0.00630343,
+      "cumulative_frequency": 3081638,
+      "cumulative_coverage_pct": 27.7016
+    },
+    {
+      "rank": 17,
+      "word": ".",
+      "frequency": 67522,
+      "relative_frequency": 0.00606971,
+      "cumulative_frequency": 3149160,
+      "cumulative_coverage_pct": 28.3085
+    },
+    {
+      "rank": 18,
+      "word": "एक",
+      "frequency": 66842,
+      "relative_frequency": 0.00600858,
+      "cumulative_frequency": 3216002,
+      "cumulative_coverage_pct": 28.9094
+    },
+    {
+      "rank": 19,
+      "word": "(",
+      "frequency": 59355,
+      "relative_frequency": 0.00533556,
+      "cumulative_frequency": 3275357,
+      "cumulative_coverage_pct": 29.4429
+    },
+    {
+      "rank": 20,
+      "word": "किया",
+      "frequency": 58917,
+      "relative_frequency": 0.00529618,
+      "cumulative_frequency": 3334274,
+      "cumulative_coverage_pct": 29.9726
+    },
+    {
+      "rank": 21,
+      "word": "इस",
+      "frequency": 57841,
+      "relative_frequency": 0.00519946,
+      "cumulative_frequency": 3392115,
+      "cumulative_coverage_pct": 30.4925
+    },
+    {
+      "rank": 22,
+      "word": ")",
+      "frequency": 51928,
+      "relative_frequency": 0.00466793,
+      "cumulative_frequency": 3444043,
+      "cumulative_coverage_pct": 30.9593
+    },
+    {
+      "rank": 23,
+      "word": "कर",
+      "frequency": 42487,
+      "relative_frequency": 0.00381925,
+      "cumulative_frequency": 3486530,
+      "cumulative_coverage_pct": 31.3412
+    },
+    {
+      "rank": 24,
+      "word": "गया",
+      "frequency": 42144,
+      "relative_frequency": 0.00378842,
+      "cumulative_frequency": 3528674,
+      "cumulative_coverage_pct": 31.7201
+    },
+    {
+      "rank": 25,
+      "word": "करने",
+      "frequency": 42109,
+      "relative_frequency": 0.00378527,
+      "cumulative_frequency": 3570783,
+      "cumulative_coverage_pct": 32.0986
+    }
+  ]
+}

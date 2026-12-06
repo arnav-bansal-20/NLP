@@ -1,0 +1,45 @@
+# CivicLens Phase 1 Dependencies
+# Python >= 3.10
+
+# Core Data & Numerical Computing
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+pyarrow>=15.0.0
+
+# NLP & Text Processing
+regex>=2023.12.25
+indic-nlp-library>=0.92
+beautifulsoup4>=4.12.3
+lxml>=5.1.0
+mwparserfromhell>=0.6.6
+pypdf>=4.1.0
+python-docx>=1.1.0
+chardet>=5.2.0
+
+# Dataset Collection (Public Datasets)
+datasets>=2.18.0
+huggingface-hub>=0.21.0
+requests>=2.31.0
+
+# Visualization
+matplotlib>=3.8.3
+seaborn>=0.13.2
+plotly>=5.20.0
+
+# Dashboard
+streamlit>=1.32.0
+
+# Configuration, Logging & CLI
+pyyaml>=6.0.1
+tqdm>=4.66.2
+
+# Notebooks & Reporting
+jupyter>=1.0.0
+nbformat>=5.10.0
+nbconvert>=7.16.0
+reportlab>=4.1.0
+markdown>=3.6
+
+# Testing
+pytest>=8.1.0

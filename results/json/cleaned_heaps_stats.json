@@ -1,0 +1,18 @@
+{
+  "prefix": "cleaned",
+  "num_points": 91,
+  "final_N": 9097337,
+  "final_V": 210092,
+  "nls_K": 0.0499,
+  "nls_beta": 0.947911,
+  "nls_r_squared": 0.981747,
+  "ols_K": 2.3538,
+  "ols_beta": 0.698322,
+  "ols_log_r_squared": 0.968029,
+  "projected_vocabulary": {
+    "10000000": 215615,
+    "25000000": 513913,
+    "50000000": 991378,
+    "100000000": 1912446
+  }
+}

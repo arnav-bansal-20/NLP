@@ -1,0 +1,55 @@
+{
+  "audit_date": "2026-12-06",
+  "overall_status": "PHASE 1 COMPLETE WITH DOCUMENTED LIMITATIONS",
+  "faculty_requirements": {
+    "total": 24,
+    "pass": 23,
+    "partial": 1,
+    "fail": 0,
+    "missing": 0,
+    "not_applicable": 0
+  },
+  "corpus_statistics": {
+    "extracted_documents": 171908,
+    "raw_tokens": 11124423,
+    "raw_unique_types": 258557,
+    "raw_ttr": 0.023242,
+    "cleaned_lm_tokens": 10245283,
+    "cleaned_word_tokens": 9097337,
+    "cleaned_unique_types": 210092,
+    "cleaned_ttr": 0.023094,
+    "total_sentences": 481017,
+    "general_hindi_tokens": 6200161,
+    "civic_governance_tokens": 2897176,
+    "size_matched_domain_tokens_each": 2500000,
+    "size_matched_ttr_general": 0.032619,
+    "size_matched_ttr_civic": 0.022449
+  },
+  "experiments_validated": {
+    "initial_type_token": "PASS",
+    "initial_coverage": "PASS",
+    "preprocessing_audit": "PASS",
+    "cleaned_type_token": "PASS",
+    "cleaned_coverage": "PASS",
+    "sentence_segmentation": "PARTIAL (F1=0.9982 on 271 crafted gold sentences; 220-passage real sample prepared for human annotation)",
+    "sentence_length_analysis": "PASS",
+    "word_length_cp_vs_grapheme": "PASS",
+    "zipfs_law": "PASS (slope=-1.4666, R2=0.9859)",
+    "heaps_law": "PASS (OLS beta=0.6983, R2=0.9680; NLS beta=0.9479, R2=0.9817)",
+    "domain_comparison": "PASS (including 2.5M size-matched comparison)",
+    "corpus_size_scaling": "PASS (10k to 9.1M tokens)"
+  },
+  "testing_results": {
+    "pytest_total": 20,
+    "pytest_passed": 20,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "streamlit_pages_tested": 9,
+    "streamlit_pages_passed": 9
+  },
+  "remaining_limitations": [
+    "Independent human annotation of data/validation/sentence_annotation_sample_220.jsonl is pending manual sign-off.",
+    "Civic-domain corpus consists of formal PIB India governance releases rather than raw citizen-submitted grievance logs.",
+    "Surface-form tokenization does not conflate morphological inflections; hyphen-stripped compounds exist in upstream PIB data."
+  ]
+}

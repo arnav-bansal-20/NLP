@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Data (preserve raw/processed locally, do not commit large files)
+data/raw/*
+data/extracted/*
+data/intermediate/*
+data/processed/*
+!data/raw/.gitkeep
+!data/extracted/.gitkeep
+!data/intermediate/.gitkeep
+!data/processed/.gitkeep
+
+# Results & Logs (ignore log files, keep figures/CSVs/JSONs for reproducibility & dashboard)
+results/logs/*.log
+!results/logs/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

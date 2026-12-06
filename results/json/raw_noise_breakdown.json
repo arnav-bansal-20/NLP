@@ -1,0 +1,15 @@
+{
+  "total_tokens": 11124423,
+  "hindi_word_tokens": 9750834,
+  "hindi_word_pct": 87.6525,
+  "non_hindi_tokens": 126258,
+  "non_hindi_pct": 1.135,
+  "punctuation_tokens": 975707,
+  "punctuation_pct": 8.7709,
+  "numeral_tokens": 253155,
+  "numeral_pct": 2.2757,
+  "other_symbol_tokens": 18469,
+  "other_symbol_pct": 0.166,
+  "avg_token_length_cp": 3.9052,
+  "avg_token_length_graphemes": 2.279
+}

@@ -1,0 +1,18 @@
+{
+  "prefix": "cleaned",
+  "vocab_size": 210092,
+  "fit_max_rank": 50000,
+  "slope_alpha": -1.466578,
+  "zipf_exponent_s": 1.466578,
+  "intercept": 7.533814,
+  "r_squared": 0.985897,
+  "p_value": 0.0,
+  "std_err": 0.000784,
+  "mid_range_ranks_10_to_10k": {
+    "slope": -1.181237,
+    "zipf_exponent_s": 1.181237,
+    "r_squared": 0.985798
+  },
+  "top_1_word": "के",
+  "top_1_freq": 423003
+}

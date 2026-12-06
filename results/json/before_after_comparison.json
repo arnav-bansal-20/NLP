@@ -1,0 +1,22 @@
+{
+  "raw": {
+    "total_tokens": 11124423,
+    "unique_types": 258557,
+    "ttr": 0.023242,
+    "hapax_legomena": 144776,
+    "avg_token_length_cp": 3.9052,
+    "avg_token_length_graphemes": 2.279,
+    "non_hindi_pct": 1.135,
+    "punctuation_pct": 8.7709
+  },
+  "cleaned": {
+    "total_tokens": 9097337,
+    "unique_types": 210092,
+    "ttr": 0.023094,
+    "hapax_legomena": 117267,
+    "non_hindi_pct": 0.0,
+    "punctuation_pct": 0.0,
+    "avg_word_length_cp": 4.2222,
+    "avg_word_length_graphemes": 2.3582
+  }
+}

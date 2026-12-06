@@ -1,0 +1,72 @@
+[
+  {
+    "dataset_name": "AI4Bharat IndicCorp v2 (Hindi - hin_Deva)",
+    "source_url": "https://huggingface.co/datasets/ai4bharat/IndicCorpV2",
+    "license": "CC0-1.0 / Public Web Crawl (AI4Bharat)",
+    "download_date": "2026-12-06",
+    "original_format": "JSONL (streamed from Hugging Face)",
+    "file_path": "/Users/arnavbansal/Desktop/Projects/NLP1/data/raw/indiccorp_v2_hi.jsonl",
+    "original_file_size_bytes": 51783199,
+    "original_file_size": "49.38 MB",
+    "num_documents": 58013,
+    "num_tokens_approx": 3500013,
+    "domain": "general",
+    "encoding": "UTF-8"
+  },
+  {
+    "dataset_name": "Hindi Wikipedia (20231101.hi)",
+    "source_url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+    "license": "CC-BY-SA-3.0 / GFDL",
+    "download_date": "2026-12-06",
+    "original_format": "JSONL (streamed from Wikimedia Parquet)",
+    "file_path": "/Users/arnavbansal/Desktop/Projects/NLP1/data/raw/wikipedia_hi.jsonl",
+    "original_file_size_bytes": 35252436,
+    "original_file_size": "33.62 MB",
+    "num_documents": 2756,
+    "num_tokens_approx": 2500979,
+    "domain": "general",
+    "encoding": "UTF-8"
+  },
+  {
+    "dataset_name": "Hindi Wikisource Dump (hiwikisource)",
+    "source_url": "https://dumps.wikimedia.org/hiwikisource/latest/hiwikisource-latest-pages-articles.xml.bz2",
+    "license": "CC-BY-SA-3.0 / Public Domain",
+    "download_date": "2026-12-06",
+    "original_format": "XML + MediaWiki Markup (.xml.bz2)",
+    "file_path": "/Users/arnavbansal/Desktop/Projects/NLP1/data/raw/hiwikisource-latest-pages-articles.xml.bz2",
+    "original_file_size_bytes": 124030034,
+    "original_file_size": "118.28 MB",
+    "num_documents": 4682,
+    "num_tokens_approx": 63755,
+    "domain": "general",
+    "encoding": "UTF-8 (bzip2 compressed XML)"
+  },
+  {
+    "dataset_name": "Hindi News Articles Corpus",
+    "source_url": "https://huggingface.co/datasets/ganeshjcs/hindi-headline-article-generation",
+    "license": "CC-BY-SA-4.0",
+    "download_date": "2026-12-06",
+    "original_format": "CSV",
+    "file_path": "/Users/arnavbansal/Desktop/Projects/NLP1/data/raw/hindi_news.csv",
+    "original_file_size_bytes": 13326105,
+    "original_file_size": "12.71 MB",
+    "num_documents": 1396,
+    "num_tokens_approx": 1006459,
+    "domain": "general",
+    "encoding": "UTF-8"
+  },
+  {
+    "dataset_name": "Press Information Bureau (PIB) Hindi Governance Corpus",
+    "source_url": "https://huggingface.co/datasets/shivam/hindi_pib_processed",
+    "license": "Government Open Data / Public Domain (PIB India)",
+    "download_date": "2026-12-06",
+    "original_format": "JSONL",
+    "file_path": "/Users/arnavbansal/Desktop/Projects/NLP1/data/raw/hindi_pib_civic.jsonl",
+    "original_file_size_bytes": 53435928,
+    "original_file_size": "50.96 MB",
+    "num_documents": 105061,
+    "num_tokens_approx": 3000016,
+    "domain": "civic_governance",
+    "encoding": "UTF-8"
+  }
+]
