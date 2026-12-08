@@ -1,0 +1,497 @@
+{
+  "task": "Real 3-way Hindi Source/Domain Classification (Wikipedia vs Hindi News vs PIB Civic)",
+  "grievance_department_status": "BLOCKED_NO_PUBLIC_LABELLED_CITIZEN_COMPLAINTS (Schema ready in data/annotations/)",
+  "models": [
+    {
+      "model_name": "Multinomial NB (Word+Char TF-IDF)",
+      "accuracy": 0.8869,
+      "macro_precision": 0.8563,
+      "macro_recall": 0.8992,
+      "macro_f1": 0.8726,
+      "weighted_f1": 0.8874,
+      "confusion_matrix": [
+        [
+          264,
+          1,
+          5
+        ],
+        [
+          0,
+          105,
+          12
+        ],
+        [
+          33,
+          38,
+          329
+        ]
+      ],
+      "per_class": {
+        "wikipedia_hi": {
+          "precision": 0.8888888888888888,
+          "recall": 0.9777777777777777,
+          "f1-score": 0.9312169312169312,
+          "support": 270.0
+        },
+        "hindi_news": {
+          "precision": 0.7291666666666666,
+          "recall": 0.8974358974358975,
+          "f1-score": 0.8045977011494253,
+          "support": 117.0
+        },
+        "hindi_pib_civic": {
+          "precision": 0.9508670520231214,
+          "recall": 0.8225,
+          "f1-score": 0.8820375335120644,
+          "support": 400.0
+        },
+        "accuracy": 0.8869123252858958,
+        "macro avg": {
+          "precision": 0.856307535859559,
+          "recall": 0.8992378917378918,
+          "f1-score": 0.8726173886261402,
+          "support": 787.0
+        },
+        "weighted avg": {
+          "precision": 0.8966446261871012,
+          "recall": 0.8869123252858958,
+          "f1-score": 0.8873970976720202,
+          "support": 787.0
+        }
+      },
+      "training_time_sec": 1.43
+    },
+    {
+      "model_name": "Logistic Regression (Word+Char TF-IDF)",
+      "accuracy": 0.9848,
+      "macro_precision": 0.9864,
+      "macro_recall": 0.9836,
+      "macro_f1": 0.9849,
+      "weighted_f1": 0.9847,
+      "confusion_matrix": [
+        [
+          264,
+          1,
+          5
+        ],
+        [
+          0,
+          115,
+          2
+        ],
+        [
+          4,
+          0,
+          396
+        ]
+      ],
+      "per_class": {
+        "wikipedia_hi": {
+          "precision": 0.9850746268656716,
+          "recall": 0.9777777777777777,
+          "f1-score": 0.9814126394052045,
+          "support": 270.0
+        },
+        "hindi_news": {
+          "precision": 0.9913793103448276,
+          "recall": 0.9829059829059829,
+          "f1-score": 0.9871244635193133,
+          "support": 117.0
+        },
+        "hindi_pib_civic": {
+          "precision": 0.9826302729528535,
+          "recall": 0.99,
+          "f1-score": 0.9863013698630136,
+          "support": 400.0
+        },
+        "accuracy": 0.9847522236340533,
+        "macro avg": {
+          "precision": 0.9863614033877842,
+          "recall": 0.9835612535612536,
+          "f1-score": 0.9849461575958438,
+          "support": 787.0
+        },
+        "weighted avg": {
+          "precision": 0.9847695524081544,
+          "recall": 0.9847522236340533,
+          "f1-score": 0.9847465347094921,
+          "support": 787.0
+        }
+      },
+      "training_time_sec": 1.95
+    },
+    {
+      "model_name": "Linear SVM (Word+Char TF-IDF)",
+      "accuracy": 0.9886,
+      "macro_precision": 0.9913,
+      "macro_recall": 0.9869,
+      "macro_f1": 0.9891,
+      "weighted_f1": 0.9886,
+      "confusion_matrix": [
+        [
+          266,
+          0,
+          4
+        ],
+        [
+          0,
+          115,
+          2
+        ],
+        [
+          3,
+          0,
+          397
+        ]
+      ],
+      "per_class": {
+        "wikipedia_hi": {
+          "precision": 0.9888475836431226,
+          "recall": 0.9851851851851852,
+          "f1-score": 0.987012987012987,
+          "support": 270.0
+        },
+        "hindi_news": {
+          "precision": 1.0,
+          "recall": 0.9829059829059829,
+          "f1-score": 0.9913793103448276,
+          "support": 117.0
+        },
+        "hindi_pib_civic": {
+          "precision": 0.9851116625310173,
+          "recall": 0.9925,
+          "f1-score": 0.9887920298879203,
+          "support": 400.0
+        },
+        "accuracy": 0.98856416772554,
+        "macro avg": {
+          "precision": 0.9913197487247133,
+          "recall": 0.986863722697056,
+          "f1-score": 0.989061442415245,
+          "support": 787.0
+        },
+        "weighted avg": {
+          "precision": 0.9886067504397078,
+          "recall": 0.98856416772554,
+          "f1-score": 0.9885663249796943,
+          "support": 787.0
+        }
+      },
+      "training_time_sec": 1.59
+    },
+    {
+      "model_name": "MLP (General Emb)",
+      "accuracy": 0.9123,
+      "macro_precision": 0.8843,
+      "macro_recall": 0.9183,
+      "macro_f1": 0.8986,
+      "weighted_f1": 0.9128,
+      "confusion_matrix": [
+        [
+          265,
+          0,
+          5
+        ],
+        [
+          0,
+          106,
+          11
+        ],
+        [
+          22,
+          31,
+          347
+        ]
+      ],
+      "per_class": {
+        "wikipedia_hi": {
+          "precision": 0.9233449477351916,
+          "recall": 0.9814814814814815,
+          "f1-score": 0.9515260323159784,
+          "support": 270.0
+        },
+        "hindi_news": {
+          "precision": 0.7737226277372263,
+          "recall": 0.905982905982906,
+          "f1-score": 0.8346456692913385,
+          "support": 117.0
+        },
+        "hindi_pib_civic": {
+          "precision": 0.9559228650137741,
+          "recall": 0.8675,
+          "f1-score": 0.90956749672346,
+          "support": 400.0
+        },
+        "accuracy": 0.9123252858958069,
+        "macro avg": {
+          "precision": 0.8843301468287307,
+          "recall": 0.9183214624881292,
+          "f1-score": 0.8985797327769257,
+          "support": 787.0
+        },
+        "weighted avg": {
+          "precision": 0.9176592494781028,
+          "recall": 0.9123252858958069,
+          "f1-score": 0.912824105110273,
+          "support": 787.0
+        }
+      },
+      "training_time_sec": 0.31
+    },
+    {
+      "model_name": "MLP (Civic Emb)",
+      "accuracy": 0.8895,
+      "macro_precision": 0.858,
+      "macro_recall": 0.8929,
+      "macro_f1": 0.8715,
+      "weighted_f1": 0.8907,
+      "confusion_matrix": [
+        [
+          259,
+          8,
+          3
+        ],
+        [
+          7,
+          102,
+          8
+        ],
+        [
+          33,
+          28,
+          339
+        ]
+      ],
+      "per_class": {
+        "wikipedia_hi": {
+          "precision": 0.8662207357859532,
+          "recall": 0.9592592592592593,
+          "f1-score": 0.9103690685413005,
+          "support": 270.0
+        },
+        "hindi_news": {
+          "precision": 0.7391304347826086,
+          "recall": 0.8717948717948718,
+          "f1-score": 0.8,
+          "support": 117.0
+        },
+        "hindi_pib_civic": {
+          "precision": 0.9685714285714285,
+          "recall": 0.8475,
+          "f1-score": 0.904,
+          "support": 400.0
+        },
+        "accuracy": 0.8894536213468869,
+        "macro avg": {
+          "precision": 0.85797419971333,
+          "recall": 0.8928513770180437,
+          "f1-score": 0.8714563561804335,
+          "support": 787.0
+        },
+        "weighted avg": {
+          "precision": 0.8993474345112376,
+          "recall": 0.8894536213468869,
+          "f1-score": 0.8907238227524157,
+          "support": 787.0
+        }
+      },
+      "training_time_sec": 0.31
+    },
+    {
+      "model_name": "MLP (Combined Emb)",
+      "accuracy": 0.9238,
+      "macro_precision": 0.9017,
+      "macro_recall": 0.9222,
+      "macro_f1": 0.911,
+      "weighted_f1": 0.9241,
+      "confusion_matrix": [
+        [
+          261,
+          3,
+          6
+        ],
+        [
+          0,
+          105,
+          12
+        ],
+        [
+          19,
+          20,
+          361
+        ]
+      ],
+      "per_class": {
+        "wikipedia_hi": {
+          "precision": 0.9321428571428572,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.9490909090909091,
+          "support": 270.0
+        },
+        "hindi_news": {
+          "precision": 0.8203125,
+          "recall": 0.8974358974358975,
+          "f1-score": 0.8571428571428571,
+          "support": 117.0
+        },
+        "hindi_pib_civic": {
+          "precision": 0.9525065963060686,
+          "recall": 0.9025,
+          "f1-score": 0.926829268292683,
+          "support": 400.0
+        },
+        "accuracy": 0.9237611181702668,
+        "macro avg": {
+          "precision": 0.9016539844829753,
+          "recall": 0.9222008547008547,
+          "f1-score": 0.9110210115088164,
+          "support": 787.0
+        },
+        "weighted avg": {
+          "precision": 0.9258675634701383,
+          "recall": 0.9237611181702668,
+          "f1-score": 0.9241066925760265,
+          "support": 787.0
+        }
+      },
+      "training_time_sec": 0.31
+    },
+    {
+      "model_name": "BiLSTM (Combined Emb)",
+      "accuracy": 0.9848,
+      "macro_precision": 0.9786,
+      "macro_recall": 0.9832,
+      "macro_f1": 0.9808,
+      "weighted_f1": 0.9848,
+      "confusion_matrix": [
+        [
+          268,
+          2,
+          0
+        ],
+        [
+          0,
+          114,
+          3
+        ],
+        [
+          4,
+          3,
+          393
+        ]
+      ],
+      "per_class": {
+        "wikipedia_hi": {
+          "precision": 0.9852941176470589,
+          "recall": 0.9925925925925926,
+          "f1-score": 0.988929889298893,
+          "support": 270.0
+        },
+        "hindi_news": {
+          "precision": 0.957983193277311,
+          "recall": 0.9743589743589743,
+          "f1-score": 0.9661016949152542,
+          "support": 117.0
+        },
+        "hindi_pib_civic": {
+          "precision": 0.9924242424242424,
+          "recall": 0.9825,
+          "f1-score": 0.9874371859296482,
+          "support": 400.0
+        },
+        "accuracy": 0.9847522236340533,
+        "macro avg": {
+          "precision": 0.9785671844495374,
+          "recall": 0.9831505223171889,
+          "f1-score": 0.9808229233812652,
+          "support": 787.0
+        },
+        "weighted avg": {
+          "precision": 0.9848578682945975,
+          "recall": 0.9847522236340533,
+          "f1-score": 0.9847774368330942,
+          "support": 787.0
+        }
+      },
+      "training_time_sec": 0.0
+    }
+  ],
+  "calibration": {
+    "fitted_temperature": 1.0,
+    "ece_before_scaling": 0.00931,
+    "ece_after_scaling": 0.00931,
+    "brier_before_scaling": 0.02186,
+    "brier_after_scaling": 0.02186,
+    "mean_predictive_entropy": 0.0603,
+    "abstention_threshold": 0.7,
+    "abstention_rate_pct": 2.16,
+    "accuracy_on_accepted": 0.9948
+  },
+  "explainability_demo": {
+    "text": "मंत्रालय ने जल आपूर्ति और सड़क निर्माण परियोजना के लिए बजट स्वीकृत किया।",
+    "tfidf": {
+      "predicted_class": "hindi_pib_civic",
+      "confidence": 0.9919,
+      "top_influential_features": [
+        {
+          "feature": "word__पर जन",
+          "contribution": 0.1175
+        },
+        {
+          "feature": "word__जल",
+          "contribution": -0.0638
+        },
+        {
+          "feature": "word__जन",
+          "contribution": -0.0508
+        },
+        {
+          "feature": "word__पर",
+          "contribution": -0.0492
+        },
+        {
+          "feature": "word__लय",
+          "contribution": -0.0337
+        },
+        {
+          "feature": "char__योज",
+          "contribution": 0.0293
+        }
+      ]
+    },
+    "bilstm_occlusion": [
+      {
+        "token": "मंत्रालय",
+        "importance": 0.1064
+      },
+      {
+        "token": "ने",
+        "importance": -0.0123
+      },
+      {
+        "token": "जल",
+        "importance": 0.0696
+      },
+      {
+        "token": "आपूर्ति",
+        "importance": 0.0304
+      },
+      {
+        "token": "और",
+        "importance": 0.0171
+      },
+      {
+        "token": "सड़क",
+        "importance": 0.0146
+      },
+      {
+        "token": "निर्माण",
+        "importance": 0.0319
+      },
+      {
+        "token": "परियोजना",
+        "importance": 0.0399
+      }
+    ]
+  }
+}

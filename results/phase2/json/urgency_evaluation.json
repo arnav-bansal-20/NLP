@@ -1,0 +1,106 @@
+{
+  "status": "RULE_ASSISTED_ONLY_NO_PUBLIC_URGENCY_DATASET",
+  "demos": [
+    {
+      "text": "हमारे घर में बिजली नहीं आ रही है।",
+      "predicted_urgency": "Moderate",
+      "mode": "RULE_ASSISTED_DECISION_SUPPORT (No public labelled Hindi urgency dataset available)",
+      "manual_review_recommended": false,
+      "contextual_features": {
+        "feature_vector": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.6666666666666666
+        ],
+        "has_duration": false,
+        "essential_services": [
+          "बिजली",
+          "जल"
+        ],
+        "vulnerable_groups": [],
+        "safety_risk_cues": [],
+        "negation_cues": [
+          "न",
+          "नहीं"
+        ],
+        "historical_or_resolved_cues": [],
+        "negated_risk_detected": false
+      }
+    },
+    {
+      "text": "अस्पताल में बिजली नहीं आ रही है और मरीजों की जान खतरे में है।",
+      "predicted_urgency": "Critical",
+      "mode": "RULE_ASSISTED_DECISION_SUPPORT (No public labelled Hindi urgency dataset available)",
+      "manual_review_recommended": true,
+      "contextual_features": {
+        "feature_vector": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "has_duration": false,
+        "essential_services": [
+          "अस्पताल",
+          "बिजली",
+          "जल"
+        ],
+        "vulnerable_groups": [
+          "मरीजों",
+          "मरीज",
+          "अस्पताल"
+        ],
+        "safety_risk_cues": [
+          "खतरे",
+          "जान"
+        ],
+        "negation_cues": [
+          "न",
+          "नहीं"
+        ],
+        "historical_or_resolved_cues": [],
+        "negated_risk_detected": false
+      }
+    },
+    {
+      "text": "सड़क की मरम्मत हो चुकी है, अब कोई खतरा नहीं है।",
+      "predicted_urgency": "Low",
+      "mode": "RULE_ASSISTED_DECISION_SUPPORT (No public labelled Hindi urgency dataset available)",
+      "manual_review_recommended": true,
+      "contextual_features": {
+        "feature_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "has_duration": false,
+        "essential_services": [],
+        "vulnerable_groups": [],
+        "safety_risk_cues": [
+          "खतरा"
+        ],
+        "negation_cues": [
+          "न",
+          "नहीं",
+          "मत"
+        ],
+        "historical_or_resolved_cues": [],
+        "negated_risk_detected": true
+      }
+    }
+  ]
+}

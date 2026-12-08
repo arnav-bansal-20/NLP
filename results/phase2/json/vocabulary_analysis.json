@@ -1,0 +1,54 @@
+[
+  {
+    "max_size": 5000,
+    "actual_vocab_size": 5000,
+    "total_train_tokens": 2778104,
+    "unique_train_types": 112365,
+    "covered_tokens": 2393178,
+    "coverage_pct": 86.1443,
+    "oov_rate_pct": 13.8557,
+    "estimated_embedding_mem_mb_100d": 1.907,
+    "val_tokens": 314857,
+    "val_oov_rate_pct": 14.9773,
+    "val_coverage_pct": 85.0227
+  },
+  {
+    "max_size": 10000,
+    "actual_vocab_size": 10000,
+    "total_train_tokens": 2778104,
+    "unique_train_types": 112365,
+    "covered_tokens": 2530865,
+    "coverage_pct": 91.1004,
+    "oov_rate_pct": 8.8996,
+    "estimated_embedding_mem_mb_100d": 3.815,
+    "val_tokens": 314857,
+    "val_oov_rate_pct": 10.1138,
+    "val_coverage_pct": 89.8862
+  },
+  {
+    "max_size": 20000,
+    "actual_vocab_size": 20000,
+    "total_train_tokens": 2778104,
+    "unique_train_types": 112365,
+    "covered_tokens": 2628722,
+    "coverage_pct": 94.6229,
+    "oov_rate_pct": 5.3771,
+    "estimated_embedding_mem_mb_100d": 7.629,
+    "val_tokens": 314857,
+    "val_oov_rate_pct": 6.8037,
+    "val_coverage_pct": 93.1963
+  },
+  {
+    "max_size": 50000,
+    "actual_vocab_size": 49696,
+    "total_train_tokens": 2778104,
+    "unique_train_types": 112365,
+    "covered_tokens": 2715431,
+    "coverage_pct": 97.744,
+    "oov_rate_pct": 2.256,
+    "estimated_embedding_mem_mb_100d": 18.958,
+    "val_tokens": 314857,
+    "val_oov_rate_pct": 4.2686,
+    "val_coverage_pct": 95.7314
+  }
+]

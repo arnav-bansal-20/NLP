@@ -1,0 +1,264 @@
+{
+  "statistical_ngrams": [
+    {
+      "model_name": "1-gram (Interpolated)",
+      "order": 1,
+      "eval_tokens": 50000,
+      "nll": 6.7792,
+      "cross_entropy_bits": 9.7804,
+      "perplexity": 879.39,
+      "top1_accuracy": 0.0679,
+      "top3_accuracy": 0.1474,
+      "top5_accuracy": 0.2017,
+      "training_time_sec": 0.259
+    },
+    {
+      "model_name": "2-gram (Interpolated)",
+      "order": 2,
+      "eval_tokens": 50000,
+      "nll": 5.8879,
+      "cross_entropy_bits": 8.4945,
+      "perplexity": 360.66,
+      "top1_accuracy": 0.2039,
+      "top3_accuracy": 0.3359,
+      "top5_accuracy": 0.4014,
+      "training_time_sec": 0.807
+    },
+    {
+      "model_name": "3-gram (Interpolated)",
+      "order": 3,
+      "eval_tokens": 50000,
+      "nll": 6.2539,
+      "cross_entropy_bits": 9.0225,
+      "perplexity": 520.04,
+      "top1_accuracy": 0.2337,
+      "top3_accuracy": 0.3505,
+      "top5_accuracy": 0.4004,
+      "training_time_sec": 2.61
+    }
+  ],
+  "neural_lms": [
+    {
+      "model_name": "Vanilla RNN (Random Init)",
+      "parameters": 5990560,
+      "training_time_sec": 81.0,
+      "best_val_perplexity": 357.63,
+      "test_perplexity": 351.56,
+      "test_loss": 5.8624,
+      "test_top1_accuracy": 0.1669,
+      "test_top3_accuracy": 0.2771,
+      "test_top5_accuracy": 0.3382,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 7.2449,
+          "val_loss": 6.6935,
+          "val_perplexity": 807.15,
+          "val_top1": 0.1016
+        },
+        {
+          "epoch": 2,
+          "train_loss": 6.5265,
+          "val_loss": 6.2132,
+          "val_perplexity": 499.3,
+          "val_top1": 0.1462
+        },
+        {
+          "epoch": 3,
+          "train_loss": 6.1596,
+          "val_loss": 6.0077,
+          "val_perplexity": 406.53,
+          "val_top1": 0.1566
+        },
+        {
+          "epoch": 4,
+          "train_loss": 5.9292,
+          "val_loss": 5.8795,
+          "val_perplexity": 357.63,
+          "val_top1": 0.1668
+        }
+      ]
+    },
+    {
+      "model_name": "LSTM (Random Init)",
+      "parameters": 6382240,
+      "training_time_sec": 95.82,
+      "best_val_perplexity": 847.68,
+      "test_perplexity": 829.89,
+      "test_loss": 6.7213,
+      "test_top1_accuracy": 0.0951,
+      "test_top3_accuracy": 0.1963,
+      "test_top5_accuracy": 0.2436,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 7.3615,
+          "val_loss": 6.9393,
+          "val_perplexity": 1032.1,
+          "val_top1": 0.0653
+        },
+        {
+          "epoch": 2,
+          "train_loss": 6.9956,
+          "val_loss": 6.9137,
+          "val_perplexity": 1005.91,
+          "val_top1": 0.0654
+        },
+        {
+          "epoch": 3,
+          "train_loss": 6.9525,
+          "val_loss": 6.8695,
+          "val_perplexity": 962.45,
+          "val_top1": 0.0649
+        },
+        {
+          "epoch": 4,
+          "train_loss": 6.873,
+          "val_loss": 6.7425,
+          "val_perplexity": 847.69,
+          "val_top1": 0.0949
+        }
+      ]
+    },
+    {
+      "model_name": "GRU (Random Init)",
+      "parameters": 6251680,
+      "training_time_sec": 88.51,
+      "best_val_perplexity": 694.02,
+      "test_perplexity": 681.35,
+      "test_loss": 6.5241,
+      "test_top1_accuracy": 0.1155,
+      "test_top3_accuracy": 0.2059,
+      "test_top5_accuracy": 0.2578,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 7.3152,
+          "val_loss": 6.9125,
+          "val_perplexity": 1004.81,
+          "val_top1": 0.0654
+        },
+        {
+          "epoch": 2,
+          "train_loss": 6.9328,
+          "val_loss": 6.7788,
+          "val_perplexity": 879.01,
+          "val_top1": 0.1011
+        },
+        {
+          "epoch": 3,
+          "train_loss": 6.7755,
+          "val_loss": 6.6491,
+          "val_perplexity": 772.09,
+          "val_top1": 0.1065
+        },
+        {
+          "epoch": 4,
+          "train_loss": 6.6536,
+          "val_loss": 6.5425,
+          "val_perplexity": 694.01,
+          "val_top1": 0.1147
+        }
+      ]
+    },
+    {
+      "model_name": "LSTM (Skip-gram Init)",
+      "parameters": 6382240,
+      "training_time_sec": 85.12,
+      "best_val_perplexity": 790.37,
+      "test_perplexity": 775.46,
+      "test_loss": 6.6535,
+      "test_top1_accuracy": 0.1048,
+      "test_top3_accuracy": 0.1955,
+      "test_top5_accuracy": 0.2489,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 7.3289,
+          "val_loss": 6.9267,
+          "val_perplexity": 1019.16,
+          "val_top1": 0.0654
+        },
+        {
+          "epoch": 2,
+          "train_loss": 6.987,
+          "val_loss": 6.8993,
+          "val_perplexity": 991.59,
+          "val_top1": 0.0654
+        },
+        {
+          "epoch": 3,
+          "train_loss": 6.9108,
+          "val_loss": 6.7772,
+          "val_perplexity": 877.64,
+          "val_top1": 0.0965
+        },
+        {
+          "epoch": 4,
+          "train_loss": 6.7791,
+          "val_loss": 6.6725,
+          "val_perplexity": 790.4,
+          "val_top1": 0.1052
+        }
+      ]
+    }
+  ],
+  "generation_samples": {
+    "trigram_next_word": {
+      "prompt": "हमारे क्षेत्र में पानी",
+      "predictions": [
+        {
+          "word": "की",
+          "probability": 0.02672
+        },
+        {
+          "word": "के",
+          "probability": 0.01402
+        },
+        {
+          "word": "का",
+          "probability": 0.01257
+        },
+        {
+          "word": "में",
+          "probability": 0.00982
+        },
+        {
+          "word": "से",
+          "probability": 0.00712
+        }
+      ]
+    },
+    "neural_next_word": {
+      "prompt": "नगर निगम ने सड़क की",
+      "predictions": [
+        {
+          "word": "अध्यक्षता",
+          "probability": 0.03262
+        },
+        {
+          "word": "ओर",
+          "probability": 0.02347
+        },
+        {
+          "word": "बात",
+          "probability": 0.01187
+        },
+        {
+          "word": "संख्या",
+          "probability": 0.01053
+        },
+        {
+          "word": "स्थापना",
+          "probability": 0.00942
+        }
+      ]
+    },
+    "neural_generations_model_generated_label": {
+      "prompt": "नगर निगम ने सड़क की",
+      "greedy": "नगर निगम ने सड़क की अध्यक्षता में भी कहा कि इस अवसर पर भी भी नहीं है ।",
+      "top_k_temp08": "नगर निगम ने सड़क की ओर भी भी भी भी है ।",
+      "top_p_09": "नगर निगम ने सड़क की सबसे बड़ी जगह में सुधार करने के लिए तो दिल्ली के लिए एक उसके लिए"
+    }
+  }
+}

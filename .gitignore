@@ -28,6 +28,11 @@ results/logs/*.log
 # macOS
 .DS_Store
 
+# Local secrets & SQLite DB
+.env
+*.db
+data/civiclens_operator.db
+
 # IDE
 .vscode/
 .idea/

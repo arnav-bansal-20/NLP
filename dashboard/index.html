@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicLens — Municipal Operator</title>
+  <style>
+    :root {
+      --bg: #eef2ff;
+      --surface: rgba(255, 255, 255, 0.68);
+      --surface-solid: rgba(255, 255, 255, 0.86);
+      --border: rgba(255, 255, 255, 0.65);
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #4f46e5;
+      --blue-hover: #4338ca;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+      --green: #10b981;
+      --pill-bg: rgba(79, 70, 229, 0.10);
+      --pill-border: rgba(99, 102, 241, 0.30);
+      --shadow-glass: 0 10px 32px rgba(31, 38, 135, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      --shadow-hover: 0 16px 38px rgba(79, 70, 229, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    body.dark {
+      --bg: #070b19;
+      --surface: rgba(17, 24, 48, 0.62);
+      --surface-solid: rgba(22, 31, 60, 0.82);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --blue: #6366f1;
+      --blue-hover: #818cf8;
+      --pill-bg: rgba(99, 102, 241, 0.22);
+      --pill-border: rgba(129, 140, 248, 0.45);
+      --shadow-glass: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --shadow-hover: 0 18px 44px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 8% 10%, rgba(99, 102, 241, 0.32) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(6, 182, 212, 0.28) 0px, transparent 46%),
+        radial-gradient(at 78% 84%, rgba(236, 72, 153, 0.22) 0px, transparent 50%),
+        radial-gradient(at 15% 88%, rgba(16, 185, 129, 0.20) 0px, transparent 48%);
+      background-attachment: fixed;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    body.dark {
+      background-image:
+        radial-gradient(at 10% 12%, rgba(99, 102, 241, 0.34) 0px, transparent 50%),
+        radial-gradient(at 88% 14%, rgba(6, 182, 212, 0.24) 0px, transparent 46%),
+        radial-gradient(at 80% 85%, rgba(236, 72, 153, 0.22) 0px, transparent 50%),
+        radial-gradient(at 16% 86%, rgba(16, 185, 129, 0.18) 0px, transparent 48%);
+    }
+    .topbar {
+      width: 100%;
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-name {
+      font-size: 1.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 55%, #ec4899 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .brand-sub { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.10em; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+    .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-item {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 10px;
+      font-size: 0.84rem; font-weight: 600; color: var(--text); cursor: pointer; border: 1px solid transparent;
+      background: transparent; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .nav-item:hover { background: rgba(99, 102, 241, 0.12); border-color: rgba(99, 102, 241, 0.25); transform: translateY(-1px); }
+    .nav-item.active {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+    }
+    .nav-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; margin-right: 6px; }
+    .icon-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      color: var(--text); cursor: pointer; font-size: 0.95rem; padding: 6px 9px; transition: all 0.2s ease;
+    }
+    .icon-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18); }
+
+    .main { flex: 1; width: 100%; padding: 28px 36px; max-width: 1280px; margin: 0 auto; }
+    .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .page-title {
+      font-size: 1.65rem; font-weight: 800; letter-spacing: -0.025em;
+      background: linear-gradient(135deg, var(--text) 30%, #4f46e5 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    body.dark .page-title {
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .page-sub { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-glass);
+      margin-bottom: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .preset-pill {
+      background: var(--pill-bg); border: 1px solid var(--pill-border); color: var(--blue);
+      font-size: 0.78rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .preset-pill:hover { background: linear-gradient(135deg, #4f46e5, #06b6d4); color: #fff; border-color: transparent; transform: translateY(-1px); }
+    body.dark .preset-pill { color: #c7d2fe; }
+    textarea, input[type="text"], input[type="email"], input[type="password"], select {
+      border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px 13px;
+      font-size: 0.88rem; font-family: inherit; background: var(--surface-solid); color: var(--text); outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    textarea, .full-input { width: 100%; }
+    textarea:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, select:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.20);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #06b6d4 100%);
+      color: #fff; border: none; border-radius: 10px; padding: 10px 18px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.30); transition: all 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(79, 70, 229, 0.42); filter: brightness(1.06); }
+    .btn-outline {
+      background: var(--surface-solid); color: var(--text); border: 1px solid var(--border-subtle); border-radius: 10px;
+      padding: 8px 14px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+    .btn-danger-outline {
+      background: rgba(239, 68, 68, 0.10); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 10px;
+      padding: 8px 14px; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-danger-outline:hover { background: #ef4444; color: #fff; }
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; border-radius: 9px;
+      padding: 8px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.30); transition: all 0.2s ease;
+    }
+    .btn-green:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .seg-toggle {
+      display: inline-flex; background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 11px; padding: 4px; gap: 3px;
+    }
+    .seg-btn { border: none; background: transparent; padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s ease; }
+    .seg-btn.active { background: linear-gradient(135deg, #4f46e5, #06b6d4); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30); }
+
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .metric-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--border);
+      border-top: 3px solid #6366f1;
+      border-radius: 14px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .metric-card:nth-child(2n) { border-top-color: #06b6d4; }
+    .metric-card:nth-child(3n) { border-top-color: #ec4899; }
+    .metric-card:nth-child(4n) { border-top-color: #10b981; }
+    .metric-card:nth-child(5n) { border-top-color: #f59e0b; }
+    .metric-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .metric-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 1.55rem; font-weight: 800; margin-top: 5px; }
+    .metric-sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .dist-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.84rem; border-bottom: 1px dashed var(--border-subtle); }
+    .tint-blue { background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.30); border-radius: 12px; padding: 14px; color: #1e40af; backdrop-filter: blur(10px); }
+    .tint-amber { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.32); border-radius: 12px; padding: 14px; color: #92400e; backdrop-filter: blur(10px); }
+    .tint-red { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.32); border-radius: 12px; padding: 14px; color: #991b1b; backdrop-filter: blur(10px); }
+    body.dark .tint-blue { color: #bfdbfe; }
+    body.dark .tint-amber { color: #fde68a; }
+    body.dark .tint-red { color: #fecaca; }
+
+    .badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .b-crit { background: rgba(239, 68, 68, 0.16); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.40); }
+    .b-high { background: rgba(249, 115, 22, 0.16); color: #ea580c; border: 1px solid rgba(249, 115, 22, 0.40); }
+    .b-mod { background: rgba(245, 158, 11, 0.16); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.40); }
+    .b-low { background: rgba(16, 185, 129, 0.16); color: #059669; border: 1px solid rgba(16, 185, 129, 0.40); }
+    .b-blue { background: rgba(79, 70, 229, 0.15); color: #4338ca; border: 1px solid rgba(99, 102, 241, 0.38); }
+    .b-pend { background: rgba(234, 179, 8, 0.18); color: #a16207; border: 1px solid rgba(234, 179, 8, 0.38); }
+    body.dark .b-crit { color: #fca5a5; }
+    body.dark .b-high { color: #fdba74; }
+    body.dark .b-mod { color: #fcd34d; }
+    body.dark .b-low { color: #6ee7b7; }
+    body.dark .b-blue { color: #c7d2fe; }
+    body.dark .b-pend { color: #fde047; }
+    .ent-chip { display: inline-block; padding: 5px 11px; border-radius: 9px; background: var(--surface-solid); border: 1px solid var(--border-subtle); font-size: 0.83rem; margin: 3px 6px 3px 0; }
+    .ent-type { font-size: 0.68rem; font-weight: 800; color: var(--blue); margin-left: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border-subtle); }
+    th { font-weight: 700; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(99, 102, 241, 0.06); }
+    tbody tr:hover { background: rgba(99, 102, 241, 0.05); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- AUTHORITY JWT LOGIN / REGISTER OVERLAY -->
+  <div id="loginScreen" style="width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;">
+    <div class="card" style="width:100%;max-width:420px;padding:28px 30px;">
+      <div class="brand-name" style="font-size:1.4rem;">CivicLens</div>
+      <div class="brand-sub" style="margin-bottom:14px;">Municipal Authority Portal</div>
+      <div class="seg-toggle" style="width:100%;display:flex;margin-bottom:16px;">
+        <button class="seg-btn active" id="btnModeLogin" style="flex:1;" onclick="switchAuthMode('login')">Sign In</button>
+        <button class="seg-btn" id="btnModeReg" style="flex:1;" onclick="switchAuthMode('register')">Create Account</button>
+      </div>
+      <div id="regNameRow" class="hidden" style="margin-bottom:12px;">
+        <label style="display:block;font-size:0.8rem;color:var(--muted);margin-bottom:5px;">Officer Name</label>
+        <input type="text" id="regName" class="full-input" placeholder="e.g. Ward Officer Sharma" />
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;font-size:0.8rem;color:var(--muted);margin-bottom:5px;">Authority Email ID</label>
+        <input type="email" id="loginEmail" class="full-input" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:0.88rem;background:var(--surface);color:var(--text);" placeholder="officer@civiclens.gov.in" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:0.8rem;color:var(--muted);margin-bottom:5px;">Password</label>
+        <input type="password" id="loginPass" class="full-input" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:0.88rem;background:var(--surface);color:var(--text);" placeholder="Enter password (min 6 chars)" />
+      </div>
+      <div id="loginErr" style="color:#dc2626;font-size:0.82rem;margin-bottom:10px;" class="hidden"></div>
+      <button id="authSubmitBtn" class="btn-primary" style="width:100%;justify-content:center;" onclick="submitAuth()">🔐 Sign In to CivicLens</button>
+    </div>
+  </div>
+
+  <div id="appShell" class="hidden" style="width:100%;display:flex;flex-direction:column;min-height:100vh;">
+  <header class="topbar">
+    <div class="brand">
+      <div>
+        <div class="brand-name">CivicLens</div>
+        <div class="brand-sub">Municipal Operator</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-tab="analyse">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Analyse Complaint
+      </button>
+      <button class="nav-item" data-tab="batch">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        Batch Analysis
+      </button>
+      <button class="nav-item" data-tab="pipeline">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5 11 15.5M15.4 7.5 13 15.5"/></svg>
+        NLP Pipeline Explorer
+      </button>
+      <button class="nav-item" data-tab="duplicate">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></svg>
+        Duplicate Intelligence
+      </button>
+      <button class="nav-item" data-tab="topics">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+        Emerging Issues
+      </button>
+      <button class="nav-item" data-tab="review">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
+        Human Review Queue
+      </button>
+      <button class="nav-item hidden" id="navAdmin" data-tab="admin">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        Admin Results (P1 &amp; P2)
+      </button>
+    </nav>
+    <div class="topbar-right">
+      <span><span class="status-dot"></span><span id="authUserLabel">Authority</span></span>
+      <button class="icon-btn" id="themeToggle" title="Toggle Dark Mode">☾</button>
+      <button class="icon-btn" onclick="doLogout()" title="Sign Out" style="color:#dc2626;">↪</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- TAB 1: ANALYSE COMPLAINT -->
+    <section id="tab-analyse" class="tab-panel">
+      <div class="header-row">
+        <div>
+          <h1 class="page-title">Analyse Complaint</h1>
+          <p class="page-sub">Real-time Hindi classification, context-aware urgency, NER, explainability, and duplicate detection.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="presets">
+          <button class="preset-pill" onclick="fillPreset('अस्पताल में पिछले दो दिनों से बिजली नहीं आ रही है और मरीजों की जान खतरे में है।', 'रोहिणी सेक्टर 5')">Hindi (Critical Safety)</button>
+          <button class="preset-pill" onclick="fillPreset('पिछले तीन दिनों से रोहिणी क्षेत्र में पानी की आपूर्ति बंद है। पेयजल की गंभीर समस्या है।', 'रोहिणी सेक्टर 5')">Hindi Devanagari (Water)</button>
+          <button class="preset-pill" onclick="fillPreset('मुख्य सड़क पर गहरे गड्ढे हो गए हैं और नालियों की सफाई नहीं होने से कचरा फैल रहा है।', 'गोमती नगर')">Hindi (Road & Sanitation)</button>
+          <button class="preset-pill" onclick="fillPreset('सड़क की मरम्मत हो चुकी है और बिजली आपूर्ति भी सामान्य है, अब कोई खतरा नहीं है।', 'वार्ड 12')">Negation Test</button>
+        </div>
+        <textarea id="compText" rows="5" placeholder="Enter citizen complaint in Hindi (Devanagari)..."></textarea>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;">
+          <input type="text" id="compWard" style="flex:1;min-width:220px;" placeholder="Optional location / ward (e.g. रोहिणी सेक्टर 5)" />
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;cursor:pointer;"><input type="checkbox" id="chkExplain" checked /> Show Explainability</label>
+          <button class="btn-primary" onclick="runAnalyse()">🔍 Run CivicLens Analysis</button>
+        </div>
+      </div>
+      <div id="analyseResults" class="hidden"></div>
+    </section>
+
+    <!-- TAB 2: BATCH ANALYSIS -->
+    <section id="tab-batch" class="tab-panel hidden">
+      <div class="header-row">
+        <div>
+          <h1 class="page-title">Batch Analysis</h1>
+          <p class="page-sub">Upload a CSV, JSONL, or TXT file (with a <code>text</code> column and optional <code>ward</code>) for bulk triage and export.</p>
+        </div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="file" id="batchFile" accept=".csv,.jsonl,.txt" class="hidden" onchange="runUpload()" />
+          <button class="btn-primary" onclick="document.getElementById('batchFile').click()">↑ Upload CSV / JSONL / TXT</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="text" id="batchFilter" placeholder="Filter results..." oninput="renderBatchTable()" style="width:200px;" />
+          <button class="btn-outline" onclick="exportBatchCSV()">↓ Export CSV</button>
+          <button class="btn-danger-outline" onclick="clearBatchDB()">🗑 Clear</button>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table>
+          <thead><tr><th>ID</th><th>Complaint Text</th><th>Ward</th><th>Urgency</th><th>Entities</th><th>Review</th></tr></thead>
+          <tbody id="batchTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: NLP PIPELINE EXPLORER -->
+    <section id="tab-pipeline" class="tab-panel hidden">
+      <div id="pipelineEmpty" class="card" style="text-align:center;padding:34px;color:var(--muted);">
+        Run a complaint on the <b>Analyse Complaint</b> page first to inspect every intermediate NLP pipeline stage.
+      </div>
+      <div id="pipelineTraceView" class="hidden"></div>
+    </section>
+
+    <!-- TAB 4: DUPLICATE INTELLIGENCE -->
+    <section id="tab-duplicate" class="tab-panel hidden">
+      <div class="header-row">
+        <div>
+          <h1 class="page-title">Duplicate Intelligence</h1>
+          <p class="page-sub">Operational Hindi duplicate retrieval over registered complaints (historical datasets excluded).</p>
+        </div>
+      </div>
+      <div class="grid-5" id="dupKpis">
+        <div class="metric-card"><div class="metric-label">Total Registered</div><div class="metric-val" id="dupTotal">0</div></div>
+        <div class="metric-card"><div class="metric-label">Searchable Operational</div><div class="metric-val" style="color:var(--blue);" id="dupSearchable">0</div></div>
+        <div class="metric-card"><div class="metric-label">Potential Duplicates</div><div class="metric-val" style="color:var(--green);" id="dupPotential">—</div></div>
+        <div class="metric-card"><div class="metric-label">Unique Incidents</div><div class="metric-val" id="dupUnique">0</div></div>
+        <div class="metric-card"><div class="metric-label">Linked Complaints</div><div class="metric-val" style="color:#6366f1;" id="dupLinked">0</div></div>
+      </div>
+      <div class="card">
+        <textarea id="dupQuery" rows="4" placeholder="Enter a Hindi complaint description to search for duplicates...">रोहिणी के सेक्टर पाँच में जल आपूर्ति बंद है।</textarea>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;">
+          <input type="text" id="dupLoc" style="flex:1;min-width:220px;" placeholder="Optional incident location (auto-extracted if empty)..." />
+          <button class="btn-primary" onclick="runDuplicateSearch()">🔍 Find Duplicates in Database</button>
+        </div>
+      </div>
+      <div id="dupResult" class="card hidden"></div>
+    </section>
+
+    <!-- TAB 5: EMERGING ISSUES -->
+    <section id="tab-topics" class="tab-panel hidden">
+      <div class="header-row">
+        <div>
+          <h1 class="page-title">Emerging Civic Issues & Topic Discovery</h1>
+          <p class="page-sub">Live operational issue intelligence over registered complaints.</p>
+        </div>
+      </div>
+      <div id="emergingLiveSection">
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <select id="emStatus"><option value="all">All Registered</option><option value="pending">Pending Review</option><option value="reviewed">Reviewed</option></select>
+            <input type="text" id="emLoc" placeholder="Filter location..." style="width:160px;" />
+            <select id="emDept">
+              <option value="all">All Departments</option>
+              <option value="जल आपूर्ति (Water Supply)">जल आपूर्ति (Water Supply)</option>
+              <option value="विद्युत (Electricity)">विद्युत (Electricity)</option>
+              <option value="सड़क एवं परिवहन (Roads)">सड़क एवं परिवहन (Roads)</option>
+              <option value="स्वच्छता (Sanitation)">स्वच्छता (Sanitation)</option>
+              <option value="स्वास्थ्य (Healthcare)">स्वास्थ्य (Healthcare)</option>
+              <option value="अन्य (Other)">अन्य (Other)</option>
+            </select>
+            <select id="emUrg"><option value="all">All Urgencies</option><option value="Critical">Critical</option><option value="High">High</option><option value="Moderate">Moderate</option><option value="Low">Low</option></select>
+          </div>
+          <button class="btn-primary" onclick="loadEmergingLive()">↻ Refresh</button>
+        </div>
+        <div id="emergingLiveBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: HUMAN REVIEW QUEUE -->
+    <section id="tab-review" class="tab-panel hidden">
+      <div class="header-row">
+        <div>
+          <h1 class="page-title">Human Review Queue</h1>
+          <p class="page-sub">Inspect low-confidence or critical complaints and record validated annotations (never auto-retrains unvalidated).</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-outline" onclick="loadReviewQueue()">↻ Refresh</button>
+          <button class="btn-primary" onclick="exportAnnotations()">↓ Export Annotations</button>
+        </div>
+      </div>
+      <div id="reviewView"></div>
+    </section>
+
+    <!-- TAB 7: ADMIN ONLY — PHASE 1 & PHASE 2 RESULTS -->
+    <section id="tab-admin" class="tab-panel hidden">
+      <div class="header-row">
+        <div>
+          <h1 class="page-title">Admin Research Dashboard — Phase 1 &amp; Phase 2 Results</h1>
+          <p class="page-sub">Complete empirical benchmarks, linguistic laws, model evaluations, and generated figures (Admin Only).</p>
+        </div>
+        <div class="seg-toggle">
+          <button class="seg-btn active" id="admBtn1" onclick="switchAdminSub(1)">Phase 1: Corpus &amp; Audit</button>
+          <button class="seg-btn" id="admBtn2" onclick="switchAdminSub(2)">Phase 1: Laws &amp; Domain</button>
+          <button class="seg-btn" id="admBtn3" onclick="switchAdminSub(3)">Phase 2: Vocab, Emb &amp; LMs</button>
+          <button class="seg-btn" id="admBtn4" onclick="switchAdminSub(4)">Phase 2: NER, Cls &amp; Topics</button>
+        </div>
+      </div>
+      <div id="adminSub1"></div>
+      <div id="adminSub2" class="hidden"></div>
+      <div id="adminSub3" class="hidden"></div>
+      <div id="adminSub4" class="hidden"></div>
+    </section>
+  </main>
+  </div>
+
+  <script>
+    let allComplaintsCache = [];
+    let jwtToken = localStorage.getItem('civiclens_jwt') || '';
+
+    async function authFetch(url, opts = {}) {
+      const headers = Object.assign({}, opts.headers || {});
+      if (jwtToken) headers['Authorization'] = 'Bearer ' + jwtToken;
+      const resp = await fetch(url, Object.assign({}, opts, { headers }));
+      if (resp.status === 401) {
+        doLogout();
+        throw new Error('Unauthorized');
+      }
+      return resp;
+    }
+
+    let authMode = 'login';
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('btnModeLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('btnModeReg').classList.toggle('active', mode === 'register');
+      document.getElementById('regNameRow').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('loginErr').classList.add('hidden');
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? '🔐 Sign In to CivicLens' : '✨ Create Authority Account';
+      if (mode === 'register') {
+        document.getElementById('loginEmail').value = '';
+        document.getElementById('loginPass').value = '';
+      }
+    }
+
+    async function submitAuth() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPass').value;
+      const display_name = document.getElementById('regName').value.trim();
+      const errEl = document.getElementById('loginErr');
+      errEl.classList.add('hidden');
+      const endpoint = authMode === 'login' ? '/api/login' : '/api/register';
+      const payload = authMode === 'login' ? { email, password } : { email, password, display_name };
+      const r = await fetch(endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        errEl.textContent = data.error || 'Authentication failed';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      jwtToken = data.access_token;
+      localStorage.setItem('civiclens_jwt', jwtToken);
+      showApp(data.user.email, data.user.role);
+    }
+
+    function doLogout() {
+      jwtToken = '';
+      localStorage.removeItem('civiclens_jwt');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+
+    function showApp(email, role = 'municipal_authority') {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('appShell').style.display = 'flex';
+      document.getElementById('authUserLabel').textContent = `${email || 'Authority'} (${role})`;
+      const isAdmin = role === 'admin';
+      document.getElementById('navAdmin').classList.toggle('hidden', !isAdmin);
+      if (isAdmin) loadAdminResults();
+      let initialTab = (window.location.hash || '').replace('#', '') || localStorage.getItem('civiclens_active_tab') || (isAdmin ? 'admin' : 'analyse');
+      if (initialTab === 'admin' && !isAdmin) initialTab = 'analyse';
+      activateTab(initialTab);
+    }
+
+    function switchAdminSub(idx) {
+      [1, 2, 3, 4].forEach(i => {
+        document.getElementById('admBtn' + i).classList.toggle('active', i === idx);
+        document.getElementById('adminSub' + i).classList.toggle('hidden', i !== idx);
+      });
+    }
+
+    async function loadAdminResults() {
+      const d = await authFetch('/api/overview').then(r => r.json());
+      const p1 = d.phase1, p2 = d.phase2;
+      const fig = (ph, name) => `/api/figure/${ph}/${name}?token=${encodeURIComponent(jwtToken)}`;
+
+      // Sub 1: Phase 1 Corpus, Coverage & Audit
+      const covRows = (p1.coverage?.coverage_thresholds || []).map(c => `<tr><td>${c.target_coverage_pct}%</td><td>${c.min_word_types.toLocaleString()}</td><td>${c.pct_of_vocabulary}%</td><td>${c.actual_coverage_pct}%</td></tr>`).join('');
+      const audRows = (p1.audit || []).map(a => `<tr><td>${a.cleaning_operation}</td><td>${a.tokens_before.toLocaleString()}</td><td>${a.tokens_after.toLocaleString()}</td><td>${a.tokens_removed.toLocaleString()} (${a.percentage_removed.toFixed(2)}%)</td></tr>`).join('');
+      document.getElementById('adminSub1').innerHTML = `
+        <div class="grid-4">
+          <div class="metric-card"><div class="metric-label">Raw Tokens</div><div class="metric-val">${(p1.raw?.total_tokens || 0).toLocaleString()}</div><div class="metric-sub">${(p1.raw?.unique_types || 0).toLocaleString()} types</div></div>
+          <div class="metric-card"><div class="metric-label">Cleaned Hindi Words</div><div class="metric-val">${(p1.cleaned?.total_tokens || 0).toLocaleString()}</div><div class="metric-sub">${(p1.cleaned?.unique_types || 0).toLocaleString()} types</div></div>
+          <div class="metric-card"><div class="metric-label">Hapax Legomena</div><div class="metric-val">${(p1.cleaned?.hapax_legomena || 0).toLocaleString()}</div><div class="metric-sub">${p1.cleaned?.hapax_pct_of_vocab || 0}% of vocab</div></div>
+          <div class="metric-card"><div class="metric-label">Segmented Sentences</div><div class="metric-val">${(p1.sentences?.overall?.total_sentences || 0).toLocaleString()}</div><div class="metric-sub">Gold F1: ${p1.seg_eval?.f1_score || 0}</div></div>
+        </div>
+        <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">5-Stage Preprocessing Audit</h3><table><thead><tr><th>Stage</th><th>Tokens Before</th><th>Tokens After</th><th>Removed</th></tr></thead><tbody>${audRows}</tbody></table></div>
+        <div class="grid-2">
+          <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">Cleaned Vocabulary Coverage</h3><table><thead><tr><th>Target</th><th>Min Types</th><th>% Vocab</th><th>Actual</th></tr></thead><tbody>${covRows}</tbody></table></div>
+          <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">Coverage Curve (Raw vs Cleaned)</h3><img src="${fig('p1','coverage_raw_vs_cleaned.png')}" style="width:100%;border-radius:8px;" /></div>
+        </div>`;
+
+      // Sub 2: Phase 1 Laws, Length & Domain
+      const wl = p1.word_length || {};
+      const dm = p1.domain_matched || {};
+      document.getElementById('adminSub2').innerHTML = `
+        <div class="grid-4">
+          <div class="metric-card"><div class="metric-label">Zipf Slope / R²</div><div class="metric-val">${p1.zipf?.slope_alpha}</div><div class="metric-sub">R² = ${p1.zipf?.r_squared}</div></div>
+          <div class="metric-card"><div class="metric-label">Heaps' Law (OLS β / NLS β)</div><div class="metric-val">${p1.heaps?.ols_beta} / ${p1.heaps?.nls_beta}</div><div class="metric-sub">NLS R² = ${p1.heaps?.nls_r_squared}</div></div>
+          <div class="metric-card"><div class="metric-label">Word Len (CP vs Grapheme)</div><div class="metric-val">${wl.token_codepoint_stats?.mean} vs ${wl.token_grapheme_stats?.mean}</div><div class="metric-sub">Token-weighted mean</div></div>
+          <div class="metric-card"><div class="metric-label">Size-Matched TTR (2.5M)</div><div class="metric-val">${dm.general?.ttr} vs ${dm.civic_governance?.ttr}</div><div class="metric-sub">General vs Civic</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3 style="margin-bottom:8px;font-size:0.98rem;">Zipf's Law</h3><img src="${fig('p1','zipf_law_cleaned.png')}" style="width:100%;border-radius:8px;" /></div>
+          <div class="card"><h3 style="margin-bottom:8px;font-size:0.98rem;">Heaps' Law</h3><img src="${fig('p1','heaps_law_cleaned.png')}" style="width:100%;border-radius:8px;" /></div>
+          <div class="card"><h3 style="margin-bottom:8px;font-size:0.98rem;">Code Points vs Graphemes</h3><img src="${fig('p1','word_length_cp_vs_grapheme.png')}" style="width:100%;border-radius:8px;" /></div>
+          <div class="card"><h3 style="margin-bottom:8px;font-size:0.98rem;">Civic Domain Keywords</h3><img src="${fig('p1','domain_civic_keywords.png')}" style="width:100%;border-radius:8px;" /></div>
+        </div>`;
+
+      // Sub 3: Phase 2 Vocab, Embeddings & LMs
+      const vRows = (p2.vocab || []).map(v => `<tr><td>${v.max_size.toLocaleString()}</td><td>${v.actual_vocab_size.toLocaleString()}</td><td>${v.coverage_pct}%</td><td>${v.val_oov_rate_pct}%</td><td>${v.estimated_embedding_mem_mb_100d} MB</td></tr>`).join('');
+      const eRows = (p2.embeddings || []).map(e => `<tr><td>${e.model_name}</td><td>${e.embed_dim}</td><td><b>${e.mean_target_pair_similarity}</b></td><td>${e.training_time_sec}s</td></tr>`).join('');
+      const lmRows = [
+        ...(p2.lms?.statistical_ngrams || []).map(r => `<tr><td>${r.model_name}</td><td>${r.perplexity}</td><td>${r.top1_accuracy}</td><td>${r.top5_accuracy}</td></tr>`),
+        ...(p2.lms?.neural_lms || []).map(r => `<tr><td>${r.model_name}</td><td>${r.test_perplexity}</td><td>${r.test_top1_accuracy}</td><td>${r.test_top5_accuracy}</td></tr>`),
+      ].join('');
+      document.getElementById('adminSub3').innerHTML = `
+        <div class="grid-2">
+          <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">Training-Only Vocabulary Analysis</h3><table><thead><tr><th>Max Size</th><th>Actual</th><th>Train Cov</th><th>Val OOV</th><th>Mem (100d)</th></tr></thead><tbody>${vRows}</tbody></table></div>
+          <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">Word Embeddings (Trained from Scratch)</h3><table><thead><tr><th>Model</th><th>Dim</th><th>Mean Target Sim</th><th>Time</th></tr></thead><tbody>${eRows}</tbody></table></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">Statistical &amp; Neural Language Models</h3><table><thead><tr><th>Model</th><th>Test PPL</th><th>Top-1</th><th>Top-5</th></tr></thead><tbody>${lmRows}</tbody></table></div>
+          <div class="card"><h3 style="margin-bottom:8px;font-size:0.98rem;">LM Perplexity Comparison</h3><img src="${fig('p2','lm_perplexity_comparison.png')}" style="width:100%;border-radius:8px;" /></div>
+        </div>`;
+
+      // Sub 4: Phase 2 NER, Classification, Similarity & Topics
+      const nerRows = (p2.ner?.models || []).map(m => `<tr><td>${m.model_name}</td><td>${m.precision}</td><td>${m.recall}</td><td><b>${m.f1}</b></td></tr>`).join('');
+      const clsRows = (p2.classification?.models || []).map(m => `<tr><td>${m.model_name}</td><td>${m.accuracy}</td><td><b>${m.macro_f1}</b></td><td>${m.weighted_f1}</td></tr>`).join('');
+      const cal = p2.classification?.calibration || {};
+      const sim = p2.similarity || {};
+      document.getElementById('adminSub4').innerHTML = `
+        <div class="grid-2">
+          <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">WikiAnn Hindi NER (PER, LOC, ORG)</h3><table><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>Exact-Span F1</th></tr></thead><tbody>${nerRows}</tbody></table><img src="${fig('p2','ner_f1_comparison.png')}" style="width:100%;border-radius:8px;margin-top:12px;" /></div>
+          <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">3-Way Hindi Source Classification &amp; Calibration</h3><table><thead><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th><th>Weighted F1</th></tr></thead><tbody>${clsRows}</tbody></table><div style="margin-top:12px;font-size:0.84rem;color:var(--muted);">Temperature T=${cal.fitted_temperature} | ECE: ${cal.ece_before_scaling} → <b>${cal.ece_after_scaling}</b> | Brier: ${cal.brier_before_scaling} → <b>${cal.brier_after_scaling}</b></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">Semantic Similarity &amp; Location Contrast</h3><div class="dist-row"><span>XNLI Hindi Separation Acc / F1</span><b>${sim.xnli_hindi_eval?.embedding_separation_accuracy} / ${sim.xnli_hindi_eval?.embedding_separation_f1}</b></div><div class="dist-row"><span>Same-Location Water Pair Score</span><b>${sim.contrastive_same_loc?.entity_aware_score} (${sim.contrastive_same_loc?.status})</b></div><div class="dist-row"><span>Different-Location Water Pair Score</span><b>${sim.contrastive_diff_loc?.entity_aware_score} (${sim.contrastive_diff_loc?.status})</b></div></div>
+          <div class="card"><h3 style="margin-bottom:10px;font-size:1rem;">Civic Topic Discovery (10k PIB Docs, Silhouette=${p2.topics?.kmeans_silhouette_score})</h3><table><thead><tr><th>ID</th><th>NMF Top Words</th></tr></thead><tbody>${(p2.topics?.nmf_topics || []).slice(0,5).map(t => `<tr><td>${t.topic_id}</td><td>${t.top_words.join(', ')}</td></tr>`).join('')}</tbody></table></div>
+        </div>`;
+    }
+
+    function exportAnnotations() {
+      window.location.href = '/api/annotations/export?token=' + encodeURIComponent(jwtToken);
+    }
+
+    function activateTab(tabName) {
+      const btn = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+      if (!btn) return;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      localStorage.setItem('civiclens_active_tab', tabName);
+      if (window.location.hash !== '#' + tabName) {
+        history.replaceState(null, '', '#' + tabName);
+      }
+      if (tabName === 'batch' || tabName === 'duplicate') loadBatchComplaints();
+      if (tabName === 'topics') loadEmergingLive();
+      if (tabName === 'review') loadReviewQueue();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => document.body.classList.toggle('dark'));
+    function fillPreset(txt, ward) { document.getElementById('compText').value = txt; document.getElementById('compWard').value = ward; }
+    function urgBadge(u) { const m = { Critical: 'b-crit', High: 'b-high', Moderate: 'b-mod', Low: 'b-low' }; return `<span class="badge ${m[u] || 'b-blue'}">${u}</span>`; }
+
+    async function runAnalyse() {
+      const text = document.getElementById('compText').value.trim();
+      const ward = document.getElementById('compWard').value.trim();
+      if (!text) return;
+      const res = await authFetch('/api/analyse', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, ward }) }).then(r => r.json());
+
+      const urg = res.urgency, cf = urg.contextual_features;
+      const entsHtml = (res.entities || []).map(e => `<span class="ent-chip">${e.text}<span class="ent-type">${e.type} · ${e.source}</span></span>`).join('') || '<span style="color:var(--muted)">None detected</span>';
+      const cues = [];
+      if (cf.essential_services.length) cues.push(`<span class="badge b-blue">Essential: ${cf.essential_services.join(', ')}</span>`);
+      if (cf.vulnerable_groups.length) cues.push(`<span class="badge b-crit">Vulnerable: ${cf.vulnerable_groups.join(', ')}</span>`);
+      if (cf.has_duration) cues.push(`<span class="badge b-high">Duration Detected</span>`);
+      if (cf.negated_risk_detected) cues.push(`<span class="badge b-low">Negated Risk Detected</span>`);
+
+      const box = document.getElementById('analyseResults');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="grid-4">
+          <div class="metric-card"><div class="metric-label">Record ID</div><div class="metric-val" style="font-size:1.1rem;">${res.public_id}</div></div>
+          <div class="metric-card"><div class="metric-label">Urgency (Rule-Assisted)</div><div class="metric-val">${urgBadge(urg.predicted_urgency)}</div></div>
+          <div class="metric-card"><div class="metric-label">Manual Review</div><div class="metric-val" style="font-size:1.15rem;">${urg.manual_review_recommended ? 'Required' : 'Auto'}</div></div>
+          <div class="metric-card"><div class="metric-label">Extracted Entities</div><div class="metric-val">${(res.entities || []).length}</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div style="font-weight:600;margin-bottom:8px;">Extracted Entities & Civic Signals</div>${entsHtml}</div>
+          <div class="card"><div style="font-weight:600;margin-bottom:8px;">Contextual Urgency & Negation Signals</div>${cues.join('') || '<span style="color:var(--muted)">No special modifiers</span>'}</div>
+        </div>`;
+
+      // Populate NLP Pipeline Explorer with intermediate trace
+      const tr = res.pipeline_trace;
+      document.getElementById('pipelineEmpty').classList.add('hidden');
+      const pv = document.getElementById('pipelineTraceView');
+      pv.classList.remove('hidden');
+      pv.innerHTML = `
+        <h1 class="page-title" style="margin-bottom:4px;">NLP Pipeline Explorer</h1>
+        <p class="page-sub">Intermediate stages for <b>${res.public_id}</b></p>
+        <div class="grid-2">
+          <div class="card"><div style="font-weight:600;margin-bottom:6px;">1. Unicode NFC Cleaning & Script Ratio</div><div style="font-size:0.88rem;margin-bottom:6px;">${tr.cleaned_text}</div><span class="badge b-blue">Devanagari Ratio: ${(tr.devanagari_ratio * 100).toFixed(1)}%</span></div>
+          <div class="card"><div style="font-weight:600;margin-bottom:6px;">2. Hindi Sentence Segmentation (${tr.sentences.length})</div>${tr.sentences.map((s, i) => `<div style="font-size:0.86rem;margin-bottom:4px;"><b>${i+1}.</b> ${s}</div>`).join('')}</div>
+        </div>
+        <div class="card"><div style="font-weight:600;margin-bottom:8px;">3. Tokenization & CRF BIO Tags</div>${tr.bio_tags.map(([w, t]) => `<span class="ent-chip">${w}<span class="ent-type">${t}</span></span>`).join('')}</div>`;
+    }
+
+    async function loadBatchComplaints() {
+      const data = await authFetch('/api/complaints').then(r => r.json());
+      allComplaintsCache = data.complaints || [];
+      const n = allComplaintsCache.length;
+      document.getElementById('dupTotal').textContent = n;
+      document.getElementById('dupSearchable').textContent = n;
+      document.getElementById('dupUnique').textContent = n;
+      renderBatchTable();
+    }
+
+    function renderBatchTable() {
+      const q = (document.getElementById('batchFilter').value || '').toLowerCase();
+      const rows = allComplaintsCache.filter(c => !q || c.text.toLowerCase().includes(q) || (c.ward || '').toLowerCase().includes(q));
+      document.getElementById('batchTableBody').innerHTML = rows.length
+        ? rows.map(c => `<tr><td style="font-family:monospace;font-size:0.78rem;">${c.public_id}</td><td>${c.text}</td><td>${c.ward || '—'}</td><td>${urgBadge(c.urgency)}</td><td>${(c.entities || []).length}</td><td>${c.manual_review ? 'Required' : 'Auto'}</td></tr>`).join('')
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No complaints in operator DB yet. Upload a file or analyse a complaint.</td></tr>`;
+    }
+
+    async function runUpload() {
+      const fi = document.getElementById('batchFile');
+      if (!fi.files.length) return;
+      const fd = new FormData();
+      fd.append('file', fi.files[0]);
+      await authFetch('/api/upload', { method: 'POST', body: fd });
+      fi.value = '';
+      loadBatchComplaints();
+    }
+
+    async function clearBatchDB() {
+      await authFetch('/api/complaints/clear', { method: 'POST' });
+      loadBatchComplaints();
+    }
+
+    function exportBatchCSV() {
+      const header = "public_id,text,ward,urgency,manual_review\n";
+      const csv = header + allComplaintsCache.map(c => `"${c.public_id}","${c.text.replace(/"/g, '""')}","${c.ward || ''}","${c.urgency}",${c.manual_review}`).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'civiclens_batch_export.csv';
+      a.click();
+    }
+
+    async function runDuplicateSearch() {
+      const rawText = document.getElementById('dupQuery').value.trim();
+      const loc = document.getElementById('dupLoc').value.trim();
+      if (!rawText) return;
+      const text = loc ? `${rawText} (${loc})` : rawText;
+      const d = await authFetch('/api/duplicate_search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).then(r => r.json());
+      const matches = d.matches || [];
+      const potDups = matches.filter(m => m.status === 'potential_duplicate_incident').length;
+      document.getElementById('dupTotal').textContent = d.total_searched;
+      document.getElementById('dupSearchable').textContent = d.total_searched;
+      document.getElementById('dupPotential').textContent = potDups;
+      document.getElementById('dupLinked').textContent = matches.length;
+      const el = document.getElementById('dupResult');
+      el.classList.remove('hidden');
+      el.innerHTML = matches.length
+        ? `<div style="font-weight:600;margin-bottom:10px;">Found ${matches.length} matching complaints (out of ${d.total_searched} registered)</div><table><thead><tr><th>ID</th><th>Stored Complaint</th><th>Score</th><th>Emb Sim</th><th>Location</th><th>Status</th></tr></thead><tbody>${matches.map(m => `<tr><td>${m.public_id}</td><td>${m.text}</td><td><b>${m.entity_aware_score}</b></td><td>${m.semantic_embedding_similarity}</td><td>${m.location_compatibility}</td><td>${m.status}</td></tr>`).join('')}</tbody></table>`
+        : `<div style="color:var(--muted);">Searched ${d.total_searched} registered complaints — no matching complaints found.</div>`;
+    }
+
+    async function loadEmergingLive() {
+      const st = document.getElementById('emStatus').value;
+      const loc = document.getElementById('emLoc').value;
+      const dept = document.getElementById('emDept').value;
+      const urg = document.getElementById('emUrg').value;
+      const d = await authFetch(`/api/emerging?status=${st}&location=${encodeURIComponent(loc)}&department=${encodeURIComponent(dept)}&urgency=${urg}`).then(r => r.json());
+
+      const distHtml = (obj) => Object.entries(obj).map(([k, v]) => `<div class="dist-row"><span>${k}</span><b>${v}</b></div>`).join('') || '<div style="color:var(--muted);font-size:0.82rem;">No data yet</div>';
+      const total = Math.max(1, d.total_reports);
+      const deptVol = Object.entries(d.department_distribution || {}).slice(0, 5).map(([k, v]) => `${k}: ${v} (${((v/total)*100).toFixed(1)}%)`).join('<br>');
+      document.getElementById('emergingLiveBody').innerHTML = `
+        <div class="grid-5">
+          <div class="metric-card"><div class="metric-label">Registered Reports</div><div class="metric-val">${d.total_reports}</div><div class="metric-sub">Pending: ${d.pending_count} | Reviewed: ${d.reviewed_count}</div></div>
+          <div class="metric-card"><div class="metric-label">Most Frequent Issue</div><div class="metric-val" style="font-size:1.05rem;color:var(--blue);">${d.most_frequent_department}</div><div class="metric-sub">Top Loc: ${d.top_location}</div></div>
+          <div class="metric-card"><div class="metric-label">Critical & High</div><div class="metric-val" style="color:#dc2626;">${d.critical_high}</div><div class="metric-sub">Safety priority</div></div>
+          <div class="metric-card"><div class="metric-label">Entity Types</div><div class="metric-val" style="color:var(--green);">${Object.keys(d.entity_distribution).length}</div><div class="metric-sub">NER + Civic rules</div></div>
+        </div>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="card"><div style="font-weight:600;margin-bottom:8px;">Department Distribution</div>${distHtml(d.department_distribution || {})}</div>
+          <div class="card"><div style="font-weight:600;margin-bottom:8px;">Urgency Distribution</div>${distHtml(d.urgency_distribution)}</div>
+          <div class="card"><div style="font-weight:600;margin-bottom:8px;">Entity Type Distribution</div>${distHtml(d.entity_distribution)}</div>
+          <div class="card"><div style="font-weight:600;margin-bottom:8px;">Most Affected Locations</div>${distHtml(d.location_distribution)}</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:600;margin-bottom:12px;">Temporal Trend & Emerging Issue Detection</div>
+          <div class="grid-3">
+            <div class="tint-blue"><b>Frequent Issues (Department Volume)</b><div style="margin-top:6px;font-size:0.83rem;">${deptVol || 'Upload complaints to populate'}</div></div>
+            <div class="tint-amber"><b>Pending Manual Review</b><div style="margin-top:6px;font-size:0.83rem;">Pending queue items: ${d.pending_count}<br>Reviewed items: ${d.reviewed_count}</div></div>
+            <div class="tint-red"><b>Critical / High Safety Issues</b><div style="margin-top:6px;font-size:0.83rem;">${(d.critical_items || []).join('<br>') || 'None flagged'}</div></div>
+          </div>
+        </div>`;
+    }
+
+    async function loadReviewQueue() {
+      const data = await authFetch('/api/complaints?pending=1').then(r => r.json());
+      const items = data.complaints || [];
+      const depts = ["जल आपूर्ति (Water Supply)", "विद्युत (Electricity)", "सड़क एवं परिवहन (Roads)", "स्वच्छता (Sanitation)", "स्वास्थ्य (Healthcare)", "अन्य (Other)"];
+      const urgs = ["Low", "Moderate", "High", "Critical"];
+      document.getElementById('reviewView').innerHTML = items.length
+        ? items.map(x => `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-family:monospace;font-size:0.82rem;font-weight:600;">${x.public_id} · ${x.source_file}</span>
+              <span class="badge b-pend">pending</span>
+            </div>
+            <div style="font-size:0.94rem;margin-bottom:12px;">${x.text}</div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <select id="cat_${x.id}">${depts.map(d => `<option value="${d}">${d}</option>`).join('')}</select>
+              <select id="urg_${x.id}">${urgs.map(u => `<option value="${u}" ${u === x.urgency ? 'selected' : ''}>${u}</option>`).join('')}</select>
+              <button class="btn-green" onclick="saveLabel(${x.id})">Save Validated Label</button>
+            </div>
+          </div>`).join('')
+        : `<div class="card" style="color:var(--muted);">No pending complaints in the operator queue. Submit or upload complaints on <b>Analyse Complaint</b> or <b>Batch Analysis</b>.</div>`;
+    }
+
+    async function saveLabel(id) {
+      const category = document.getElementById(`cat_${id}`).value;
+      const urgency = document.getElementById(`urg_${id}`).value;
+      await authFetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, category, urgency }) });
+      loadReviewQueue();
+    }
+
+    async function bootAuth() {
+      if (!jwtToken) {
+        doLogout();
+        return;
+      }
+      try {
+        const r = await fetch('/api/me', { headers: { 'Authorization': 'Bearer ' + jwtToken } });
+        if (!r.ok) { doLogout(); return; }
+        const u = await r.json();
+        showApp(u.email, u.role);
+      } catch {
+        doLogout();
+      }
+    }
+    bootAuth();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "xnli_hindi_eval": {
+    "num_pairs_evaluated": 1334,
+    "entailment_mean_tfidf": 0.1338,
+    "contradiction_mean_tfidf": 0.0848,
+    "entailment_mean_embedding_sim": 0.7142,
+    "contradiction_mean_embedding_sim": 0.6962,
+    "embedding_separation_accuracy": 0.5315,
+    "embedding_separation_f1": 0.5928
+  },
+  "contrastive_same_loc": {
+    "exact_match": false,
+    "jaccard_similarity": 0.3077,
+    "char_3gram_similarity": 0.2742,
+    "tfidf_cosine_similarity": 0.1123,
+    "semantic_embedding_similarity": 0.7343,
+    "locations_a": [
+      "रोहिणी",
+      "सेक्टर"
+    ],
+    "locations_b": [
+      "रोहिणी",
+      "सेक्टर"
+    ],
+    "location_compatibility": "compatible",
+    "entity_aware_score": 0.6219,
+    "status": "unrelated_or_distinct"
+  },
+  "contrastive_diff_loc": {
+    "exact_match": false,
+    "jaccard_similarity": 0.5,
+    "char_3gram_similarity": 0.3667,
+    "tfidf_cosine_similarity": 0.4316,
+    "semantic_embedding_similarity": 0.8671,
+    "locations_a": [
+      "रोहिणी",
+      "सेक्टर"
+    ],
+    "locations_b": [
+      "अंधेरी",
+      "मुंबई"
+    ],
+    "location_compatibility": "conflict",
+    "entity_aware_score": 0.2835,
+    "status": "related_different_location"
+  }
+}

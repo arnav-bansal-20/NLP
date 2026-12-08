@@ -1,0 +1,116 @@
+{
+  "dataset": "WikiAnn Hindi (PER, LOC, ORG)",
+  "models": [
+    {
+      "precision": 0.8595,
+      "recall": 0.8322,
+      "f1": 0.8457,
+      "tp": 1022,
+      "fp": 167,
+      "fn": 206,
+      "per_class": {
+        "LOC": {
+          "precision": 0.8733,
+          "recall": 0.7826,
+          "f1": 0.8255,
+          "support": 414
+        },
+        "ORG": {
+          "precision": 0.8231,
+          "recall": 0.8434,
+          "f1": 0.8331,
+          "support": 364
+        },
+        "PER": {
+          "precision": 0.8787,
+          "recall": 0.8689,
+          "f1": 0.8737,
+          "support": 450
+        }
+      },
+      "model_name": "CRF Baseline",
+      "training_time_sec": 1.0
+    },
+    {
+      "precision": 0.7761,
+      "recall": 0.7736,
+      "f1": 0.7749,
+      "tp": 950,
+      "fp": 274,
+      "fn": 278,
+      "per_class": {
+        "LOC": {
+          "precision": 0.7252,
+          "recall": 0.7585,
+          "f1": 0.7414,
+          "support": 414
+        },
+        "ORG": {
+          "precision": 0.7446,
+          "recall": 0.761,
+          "f1": 0.7527,
+          "support": 364
+        },
+        "PER": {
+          "precision": 0.8568,
+          "recall": 0.7978,
+          "f1": 0.8262,
+          "support": 450
+        }
+      },
+      "model_name": "BiLSTM",
+      "val_f1": 0.7762,
+      "training_time_sec": 5.35,
+      "parameters": 781795
+    },
+    {
+      "precision": 0.8285,
+      "recall": 0.7948,
+      "f1": 0.8113,
+      "tp": 976,
+      "fp": 202,
+      "fn": 252,
+      "per_class": {
+        "LOC": {
+          "precision": 0.8027,
+          "recall": 0.7077,
+          "f1": 0.7522,
+          "support": 414
+        },
+        "ORG": {
+          "precision": 0.8371,
+          "recall": 0.8049,
+          "f1": 0.8207,
+          "support": 364
+        },
+        "PER": {
+          "precision": 0.8423,
+          "recall": 0.8667,
+          "f1": 0.8543,
+          "support": 450
+        }
+      },
+      "model_name": "BiLSTM-CRF",
+      "val_f1": 0.8169,
+      "training_time_sec": 18.35,
+      "parameters": 781844
+    }
+  ],
+  "sample_demo": {
+    "input": "दिल्ली के रोहिणी क्षेत्र में पिछले तीन दिनों से पानी की आपूर्ति बंद है।",
+    "learned_ner": [
+      {
+        "text": "दिल्ली",
+        "type": "LOC",
+        "source": "crf_wikiann"
+      }
+    ],
+    "rule_based_civic": [
+      {
+        "text": "पिछले तीन दिन",
+        "type": "DURATION",
+        "source": "rule_based"
+      }
+    ]
+  }
+}

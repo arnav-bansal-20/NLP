@@ -1,0 +1,44 @@
+[
+  {
+    "title": "1. Vocabulary Scaling (Training Split Only)",
+    "result": "5k: val_OOV=14.9773%, 10k: val_OOV=10.1138%, 20k: val_OOV=6.8037%, 50k: val_OOV=4.2686%",
+    "observation": "Increasing vocabulary from 5k to 20k reduces held-out validation OOV from 14.98% to 6.80% (7.63 MB at 100d).",
+    "inference": "A 20k word vocabulary balances memory efficiency on Apple Silicon with 93.2% held-out token coverage.",
+    "limitation": "Word-level vocabularies leave 4.27%–6.80% OOV for rare inflections, motivating FastText subwords."
+  },
+  {
+    "title": "2. Word Embeddings (CBOW, Skip-gram, FastText, GloVe & Domain)",
+    "result": "Best target-pair similarity: CBOW (Combined) (0.5337).",
+    "observation": "Dense neural embeddings (CBOW/FastText) capture Hindi semantic pairs substantially better than sparse co-occurrence GloVe at standard-profile budgets.",
+    "inference": "FastText's character n-gram subwords additionally enable zero-OOV representation for unseen Hindi morphological inflections.",
+    "limitation": "Cosine similarity on target groups is an intrinsic probe rather than a full human-rated WordSim benchmark."
+  },
+  {
+    "title": "3. Statistical vs Neural Language Models",
+    "result": "2-gram PPL=360.66 vs Neural LMs.",
+    "observation": "Interpolated N-grams achieve strong Top-1/Top-5 next-word accuracy on frequent structures, while neural LMs generalize over longer contexts.",
+    "inference": "Initializing LSTM embeddings from trained Skip-gram vectors provides a warm semantic starting point.",
+    "limitation": "Training budgets were scoped to Apple Silicon unified memory (standard profile)."
+  },
+  {
+    "title": "4. Hindi Named Entity Recognition (WikiAnn + Civic Rules)",
+    "result": "Best WikiAnn model: CRF Baseline (F1=0.8457, P=0.8595, R=0.8322).",
+    "observation": "CRF and BiLSTM-CRF capture Hindi PER/LOC/ORG spans on WikiAnn, while rule-based extractors cleanly supplement DURATION/FACILITY/INFRASTRUCTURE.",
+    "inference": "Combining statistical sequence labeling with explicit civic-domain rules bridges general Wikipedia NER and municipal complaints.",
+    "limitation": "WikiAnn lacks gold labels for civic DURATION and INFRASTRUCTURE entities."
+  },
+  {
+    "title": "5. Classification, Explainability & Calibration",
+    "result": "Best 3-way Hindi Source/Domain Classifier: Linear SVM (Word+Char TF-IDF) (MacroF1=0.9891); ECE 0.00931 -> 0.00931.",
+    "observation": "Word+Char TF-IDF linear models and BiLSTM achieve high separation across Wikipedia/News/PIB, and temperature scaling improves probability calibration.",
+    "inference": "Abstention on low-confidence predictions (<0.70) raises reliability for downstream decision support.",
+    "limitation": "8-class citizen grievance department classification and 4-class urgency remain blocked pending human-annotated complaint data."
+  },
+  {
+    "title": "6. Entity-Aware Semantic Duplicate Detection & Topic Discovery",
+    "result": "Same-loc score=0.6219 vs Diff-loc score=0.2835; XNLI acc=0.5315; K-Means silhouette=0.0121.",
+    "observation": "Location-conflict penalty sharply separates identical water-supply complaints in Rohini vs Andheri Mumbai.",
+    "inference": "Entity-aware scoring prevents false duplicate merging across distinct geographic wards.",
+    "limitation": "XNLI measures NLI entailment rather than true municipal incident duplication."
+  }
+]

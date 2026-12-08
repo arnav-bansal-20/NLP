@@ -1,0 +1,15 @@
+{
+  "task": "Hindi Public Grievance Department Classification",
+  "categories": [
+    "जल आपूर्ति",
+    "विद्युत",
+    "सड़क एवं परिवहन",
+    "स्वच्छता",
+    "स्वास्थ्य",
+    "सार्वजनिक सुरक्षा",
+    "सार्वजनिक आधारभूत संरचना",
+    "अन्य"
+  ],
+  "status": "AWAITING_HUMAN_ANNOTATION",
+  "instructions": "Annotate genuine Hindi citizen complaints only. Do not use synthetic or news text."
+}

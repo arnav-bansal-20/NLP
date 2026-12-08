@@ -1,0 +1,96 @@
+# CivicLens Phase 2 Configuration
+project:
+  name: "CivicLens: Context-Aware Hindi Public Grievance Intelligence System"
+  phase: 2
+  language: "hi"
+  script: "Devanagari"
+  random_seed: 42
+  device: "auto"  # auto -> mps if available, else cpu
+
+paths:
+  phase1_splits_dir: "data/processed/splits"
+  phase1_lm_corpus: "data/processed/cleaned_lm_corpus.jsonl"
+  annotations_dir: "data/annotations"
+  supervised_dir: "data/supervised"
+  models_dir: "models"
+  experiments_dir: "experiments"
+  checkpoints_dir: "experiments/checkpoints"
+  logs_dir: "experiments/training_logs"
+  results_dir: "results/phase2"
+  csv_dir: "results/phase2/csv"
+  json_dir: "results/phase2/json"
+  figures_dir: "results/phase2/figures"
+  predictions_dir: "results/phase2/predictions"
+  report_dir: "report"
+
+vocabulary:
+  special_tokens:
+    pad: "<PAD>"
+    unk: "<UNK>"
+    bos: "<BOS>"
+    eos: "<EOS>"
+  candidate_sizes: [5000, 10000, 20000, 50000]
+  default_size: 20000
+  min_freq: 2
+
+profiles:
+  development:
+    max_train_docs: 10000
+    max_val_docs: 1500
+    max_test_docs: 1500
+    vocab_size: 10000
+    embedding_dim: 64
+    embedding_epochs: 3
+    lm_seq_len: 32
+    lm_hidden_dim: 128
+    lm_epochs: 3
+    lm_batch_size: 64
+    ner_max_train: 3000
+    ner_epochs: 4
+    topic_max_docs: 3000
+
+  standard:
+    max_train_docs: 45000
+    max_val_docs: 5000
+    max_test_docs: 5000
+    vocab_size: 20000
+    embedding_dim: 100
+    embedding_epochs: 5
+    lm_seq_len: 48
+    lm_hidden_dim: 192
+    lm_epochs: 4
+    lm_batch_size: 128
+    ner_max_train: 10000
+    ner_epochs: 6
+    topic_max_docs: 10000
+
+  full:
+    max_train_docs: null
+    max_val_docs: null
+    max_test_docs: null
+    vocab_size: 50000
+    embedding_dim: 200
+    embedding_epochs: 8
+    lm_seq_len: 64
+    lm_hidden_dim: 256
+    lm_epochs: 10
+    lm_batch_size: 64
+    ner_max_train: null
+    ner_epochs: 10
+    topic_max_docs: 25000
+
+grievance_categories:
+  - "जल आपूर्ति"
+  - "विद्युत"
+  - "सड़क एवं परिवहन"
+  - "स्वच्छता"
+  - "स्वास्थ्य"
+  - "सार्वजनिक सुरक्षा"
+  - "सार्वजनिक आधारभूत संरचना"
+  - "अन्य"
+
+urgency_levels:
+  - "Low"
+  - "Moderate"
+  - "High"
+  - "Critical"
