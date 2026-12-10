@@ -1,168 +1,199 @@
-# CivicLens — Hindi Public Grievance Intelligence Platform
+<div align="center">
 
-CivicLens is an end-to-end Hindi (Devanagari) Natural Language Processing and municipal grievance intelligence platform. It combines a corpus-level linguistic analysis pipeline (**Phase 1**), trained representation, language, and sequence-labeling models (**Phase 2**), entity-aware duplicate complaint detection, and a local web portal for municipal operators and administrators.
+# CivicLens
 
----
+**Context-Aware Hindi Public Grievance Intelligence Platform**
 
-## Architecture Overview
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Starlette](https://img.shields.io/badge/API-Starlette%20%2B%20Uvicorn-05998B)](https://www.starlette.io/)
+[![PyTorch](https://img.shields.io/badge/NLP-PyTorch%20%2B%20scikit--learn-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](./Dockerfile)
 
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                      CivicLens Operational Web Portal                    │
-│   Starlette + Uvicorn (dashboard/server.py) · Glassmorphic SPA UI       │
-│   HS256 JWT Auth & RBAC (dashboard/auth.py) · SQLite (dashboard/db.py)  │
-└───────────────────────────────┬─────────────────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼                                               ▼
-┌───────────────────────────────┐       ┌─────────────────────────────────┐
-│    Phase 1: Corpus & Audit    │       │  Phase 2: Models & Intelligence │
-│  • IndicCorp / Wiki / PIB     │       │  • Word2Vec, GloVe, FastText    │
-│  • Devanagari normalization   │       │  • N-gram & RNN/LSTM/GRU LMs    │
-│  • Sentence segmentation      │       │  • CRF / BiLSTM / BiLSTM-CRF NER│
-│  • Zipf, Heaps & domain stats │       │  • Entity-aware Duplicate Search│
-└───────────────────────────────┘       └─────────────────────────────────┘
-```
+*End-to-end Devanagari NLP pipeline, entity-aware duplicate complaint intelligence, urgency decision support, and a role-gated municipal operator web portal.*
 
-### Core Capabilities
-- **Unicode-Aware Hindi Preprocessing (`src/preprocessing.py`, `src/sentence_segmentation.py`)**: NFC normalization, Devanagari script validation, numeral normalization (Hindi/Devanagari digits and number words such as `पाँच` ↔ `5`), punctuation/noise filtering, and sentence boundary segmentation.
-- **Word Embeddings (`src/phase2/embeddings/`)**: Custom-trained Skip-gram, CBOW, GloVe, and subword FastText embeddings (`models/embeddings/`) evaluated on semantic similarity, analogy, and civic-vs-general domain shifts.
-- **Language Modeling (`src/phase2/language_models/`)**: Interpolated 1/2/3-gram statistical models alongside PyTorch RNN, LSTM (random & Skip-gram initialized), and GRU language models (`models/language_models/`).
-- **Hindi Named Entity Recognition (`src/phase2/ner/`)**: CRF (`sklearn-crfsuite`), BiLSTM, and BiLSTM-CRF models trained on WikiAnn Hindi (`PER`, `LOC`, `ORG`) (`models/ner/`).
-- **Entity-Aware Duplicate Intelligence (`src/phase2/similarity/entity_aware.py`)**: Combines TF-IDF / FastText / Skip-gram representations with Hindi numeral normalization, location compatibility, department/category compatibility, and issue-state comparison to surface genuine duplicate incidents while suppressing cross-department false positives.
-- **Municipal Operator & Admin Portal (`dashboard/`)**:
-  - **Operator Views**: Single complaint analysis, batch CSV/JSONL analysis, NLP pipeline explorer, duplicate intelligence search, emerging issues (including department-wise breakdown), and human review queue with export.
-  - **Admin View**: Role-gated (`role === "admin"`) analytics view demonstrating all Phase 1 and Phase 2 tables, metrics, and generated figures.
-  - **Authentication**: Email-based HS256 JWT authentication (`POST /api/login`, `POST /api/register`, `GET /api/me`).
+</div>
 
 ---
 
-## Repository Structure
+## Overview
+
+CivicLens processes Hindi (Devanagari) citizen grievances locally without external LLM APIs. It combines:
+
+- **Phase 1 — Corpus & Linguistic Foundation**: Real Hindi corpus ingestion (IndicCorp v2, Hindi Wikipedia, Hindi Wikisource, Hindi News, PIB Civic), Unicode NFC normalization, Devanagari validation, sentence segmentation, and Zipf/Heaps/coverage statistical auditing.
+- **Phase 2 — Representation, Sequence & Intelligence Models**: Custom-trained Skip-gram, CBOW, GloVe, and FastText embeddings; statistical N-gram and PyTorch RNN/LSTM/GRU language models; CRF, BiLSTM, and BiLSTM-CRF Hindi NER; topic modeling; negation-aware urgency scoring; and entity-aware duplicate complaint detection.
+- **Operational Web Portal (`dashboard/`)**: Glassmorphic single-page app served by Starlette + Uvicorn with SQLite persistence, PBKDF2 password hashing, HS256 JWT authentication, and role-based access control (`municipal_authority` vs `admin`).
+
+---
+
+## Architecture
 
 ```text
-.
-├── config.yaml                 # Phase 1 pipeline configuration
-├── configs/
-│   └── phase2.yaml             # Phase 2 training, evaluation & model hyperparameters
-├── dashboard/
-│   ├── auth.py                 # Password hashing (PBKDF2), HS256 JWT & RBAC user store
-│   ├── db.py                   # SQLite complaint storage, clustering & review queue
-│   ├── index.html              # Single-page web UI (Operator & Admin views)
-│   └── server.py               # Starlette ASGI API & static asset server
-├── data/
-│   ├── annotations/            # Grievance schema & annotation guidelines
-│   └── supervised/             # WikiAnn Hindi & XNLI Hindi splits + registry
-├── models/
-│   ├── vocab_20k.json          # Shared 20k Hindi vocabulary
-│   ├── embeddings/             # Skip-gram, CBOW, GloVe, FastText artifacts
-│   ├── language_models/        # N-gram (.pkl) & RNN/LSTM/GRU (.pt) checkpoints
-│   ├── ner/                    # CRF (.pkl), BiLSTM & BiLSTM-CRF (.pt) checkpoints
-│   └── classification/         # TF-IDF LogReg & BiLSTM source classifiers
-├── report/
-│   ├── Phase_1_Report.md
-│   ├── Phase_2_Report.md
-│   ├── Phase_2_Report.pdf
-│   ├── Phase_2_Readiness_Report.md
-│   └── Phase_2_Validation_Report.md
-├── results/
-│   ├── json/ & figures/        # Phase 1 empirical metrics & plots
-│   └── phase2/                 # Phase 2 JSON evaluations & plots
-├── scripts/
-│   ├── run_pipeline.py         # End-to-end Phase 1 runner
-│   ├── prepare_phase2_data.py  # Prepare supervised Phase 2 datasets
-│   ├── train_embeddings.py     # Train Skip-gram, CBOW, GloVe, FastText
-│   ├── train_language_models.py# Train N-gram, RNN, LSTM, GRU LMs
-│   ├── train_ner.py            # Train CRF, BiLSTM, BiLSTM-CRF NER
-│   ├── train_classifier.py     # Train source/domain classifiers
-│   ├── evaluate_phase2.py      # Run Phase 2 evaluation suite
-│   ├── generate_phase2_reports.py
-│   └── run_phase2.py           # End-to-end Phase 2 orchestrator
-├── src/
-│   ├── *.py                    # Phase 1 corpus, preprocessing & linguistic analysis
-│   └── phase2/                 # Phase 2 models, similarity, topic modelling, explainability
-└── tests/
-    └── phase2/test_phase2.py   # Phase 2 unit & integration tests
+  Hindi Complaint / Batch File
+               │
+               ▼
+  ┌──────────────────────────┐
+  │  Unicode & Hindi Preproc │  NFC · Numeral Norm (पाँच ↔ 5) · Stopwords
+  └────────────┬─────────────┘
+               │
+       ┌───────┴───────────────────────────────────┐
+       ▼                                           ▼
+  ┌─────────────────────────┐       ┌──────────────────────────────┐
+  │  NLP Analysis & Triage  │       │  Entity-Aware Duplicate Check│
+  │  • CRF NER (PER/LOC/ORG)│       │  • SIF Skip-gram + TF-IDF    │
+  │  • Civic Domain Routing │       │  • Char 3-gram Similarity    │
+  │  • Negation-Aware       │       │  • Location & Sector Gate    │
+  │    Urgency Scoring      │       │  • Category & State Gate     │
+  └────────────┬────────────┘       └──────────────┬───────────────┘
+               │                                   │
+               └───────────────┬───────────────────┘
+                               ▼
+                SQLite Store + Starlette API + Web UI
 ```
+
+---
+
+## Key Features
+
+### Municipal Operator Portal
+- **Analyse Complaint**: Single-complaint triage returning predicted civic department, urgency level (`Low`, `Moderate`, `High`, `Critical`), negation/ambiguity flags, and extracted named entities.
+- **Batch Analysis**: Upload CSV/JSONL/TXT complaint batches for bulk scoring and persistence.
+- **NLP Pipeline Explorer**: Interactive Skip-gram nearest-neighbor lookup and LSTM next-word prediction.
+- **Duplicate Intelligence**: Cross-form Hindi duplicate search over registered complaints with location compatibility, category gating, and issue-state checks.
+- **Emerging Issues**: Cluster detection and department-wise issue breakdown across registered complaints.
+- **Human Review Queue**: Operator review workflow for `High`/`Critical` and ambiguous complaints with JSON/CSV annotation export.
+
+### Admin Portal (`role === "admin"`)
+- Dedicated **Admin Results (P1 & P2)** view gated by JWT role checks (`GET /api/figure/...` returns `403` for non-admin accounts), displaying Phase 1 & Phase 2 empirical tables, metrics, and generated figures.
 
 ---
 
 ## Quickstart
 
-### 1. Environment Setup (Python 3.10+)
+### Option A: Local Python Setup (Python 3.10+)
 
 ```bash
+git clone https://github.com/arnav-bansal-20/CivicLens-Context-Aware-Hindi-Public-Grievance-Intelligence-System.git
+cd CivicLens-Context-Aware-Hindi-Public-Grievance-Intelligence-System
+
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+
+# Seed initial Admin account on first launch (optional if registering as Authority via UI)
+CIVICLENS_ADMIN_PASS="YourStrongPass" python dashboard/server.py
 ```
 
-### 2. Launch the Web Portal
+Open `http://127.0.0.1:8888`.
+
+### Option B: Docker & Docker Compose
 
 ```bash
-.venv/bin/python dashboard/server.py
-```
-
-The server starts on `http://127.0.0.1:8888`.
-
-Optional environment variables for local configuration:
-- `CIVICLENS_PORT` — Server port (default: `8888`)
-- `CIVICLENS_JWT_SECRET` — Secret key used for HS256 JWT signing
-- `CIVICLENS_AUTH_PASS` / `CIVICLENS_ADMIN_PASS` — Seed initial Authority / Admin portal passwords
-
-### 3. Run with Docker
-
-```bash
-# Build and start with Docker Compose (persists SQLite DB in a named volume)
 CIVICLENS_ADMIN_PASS="YourStrongPass" docker compose up --build
 ```
 
-Or build and run directly with Docker:
+Or run with `docker` directly:
 
 ```bash
 docker build -t civiclens .
-docker run -p 8888:8888 -e CIVICLENS_ADMIN_PASS="YourStrongPass" -v civiclens_db:/app/db civiclens
+docker run -p 8888:8888 \
+  -e CIVICLENS_ADMIN_PASS="YourStrongPass" \
+  -v civiclens_db:/app/db \
+  civiclens
 ```
+
+### Environment Variables
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `CIVICLENS_HOST` | `127.0.0.1` (`0.0.0.0` in Docker) | Server bind host |
+| `CIVICLENS_PORT` | `8888` | HTTP server port |
+| `CIVICLENS_DB_PATH` | `data/civiclens_operator.db` | SQLite database file path |
+| `CIVICLENS_JWT_SECRET` | Ephemeral random secret | Secret key for HS256 JWT signing |
+| `CIVICLENS_AUTH_PASS` | *(unset)* | Optional password to seed `authority@civiclens.gov.in` |
+| `CIVICLENS_ADMIN_PASS` | *(unset)* | Password to seed `admin@civiclens.gov.in` (`admin` role) |
 
 ---
 
-## Reproducing the NLP Pipelines
+## API Endpoints
 
-### Phase 1 — Corpus Collection & Linguistic Analysis
-
-```bash
-python scripts/download_datasets.py
-./scripts/verify_corpus.sh
-python scripts/run_pipeline.py
-```
-
-### Phase 2 — Model Training & Evaluation
-
-```bash
-python scripts/prepare_phase2_data.py
-python scripts/run_phase2.py
-```
-
-Individual training scripts (`train_embeddings.py`, `train_language_models.py`, `train_ner.py`, `train_classifier.py`, `evaluate_phase2.py`) can also be executed standalone.
-
----
-
-## Testing
-
-Run the test suites after changes:
-
-```bash
-.venv/bin/pytest tests/ -v
-.venv/bin/pytest tests/phase2/test_phase2.py -v
-```
-
----
-
-## Empirical Highlights (Saved Artifacts)
-
-| Task | Model / Configuration | Key Result | Source |
+| Method | Endpoint | Auth | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Hindi NER** (WikiAnn `PER`, `LOC`, `ORG`) | CRF Baseline | F1: **0.8457** (P: 0.8595, R: 0.8322) | `results/phase2/json/ner_evaluation.json` |
-| **Statistical LM** (50k eval tokens) | 1-gram → 2-gram (Interpolated) | Perplexity: 879.39 → **360.66** | `results/phase2/json/language_model_evaluation.json` |
-| **3-Way Domain Classification** | Multinomial NB (Word+Char TF-IDF) | Accuracy: **0.8869**, Macro-F1: **0.8726** | `results/phase2/json/classification_evaluation.json` |
+| `GET` | `/api/health` | Public | Container & liveness healthcheck |
+| `POST` | `/api/login` | Public | Authenticate email/password and issue HS256 JWT |
+| `POST` | `/api/register` | Public | Register a new `municipal_authority` account |
+| `GET` | `/api/me` | Bearer JWT | Return current authenticated user claims |
+| `GET` | `/api/overview` | Bearer JWT | Return Phase 1 & Phase 2 summary payloads |
+| `GET` | `/api/figure/{phase}/{fname}` | Admin JWT | Serve Phase 1 / Phase 2 evaluation plots |
+| `POST` | `/api/analyse` | Bearer JWT | Analyse and store a single Hindi complaint |
+| `POST` | `/api/upload` | Bearer JWT | Batch-analyse uploaded complaint files |
+| `POST` | `/api/duplicate_search` | Bearer JWT | Entity-aware duplicate complaint retrieval |
+| `GET` | `/api/emerging` | Bearer JWT | Emerging issue clusters & department breakdown |
+| `GET` / `POST` | `/api/complaints` / `/api/review` | Bearer JWT | List complaints and submit human review labels |
 
-Full breakdowns, confusion matrices, Zipf/Heaps curves, and topic modeling outputs are stored in `results/json/`, `results/phase2/json/`, and documented in `report/Phase_2_Report.md`.
+---
+
+## Empirical Results & Ablation Highlights
+
+### Model Benchmarks (Saved Artifacts)
+
+| Task | Best Model | Key Metric | Source |
+| :--- | :--- | :--- | :--- |
+| **Hindi NER** (WikiAnn `PER`/`LOC`/`ORG`) | CRF Baseline | **F1: 0.8457** (P: 0.8595, R: 0.8322) | `results/phase2/json/ner_evaluation.json` |
+| **Statistical LM** (50k eval tokens) | 2-gram (Interpolated) | **Perplexity: 360.66** (vs 879.39 for 1-gram) | `results/phase2/json/language_model_evaluation.json` |
+| **Domain Classification** (3-way) | Multinomial NB (Word+Char TF-IDF) | **Accuracy: 0.8869**, Macro-F1: **0.8726** | `results/phase2/json/classification_evaluation.json` |
+
+### Duplicate Intelligence Ablation (`scripts/run_ablation_study.py`)
+
+| Configuration | Precision | Recall | F1 | False Positives |
+| :--- | :---: | :---: | :---: | :---: |
+| **Full Entity-Aware System** | **1.0000** | **1.0000** | **1.0000** | **0** |
+| w/o Category Gate | 0.6667 | 1.0000 | 0.8000 | 3 (cross-dept) |
+| w/o Location / Zone Gate | 0.8000 | 0.6667 | 0.7273 | 1 (diff-loc) |
+| w/o Hindi Number Norm (`पाँच` ↔ `5`) | 1.0000 | 0.5000 | 0.6667 | 0 |
+| Raw Embedding Cosine Only (`>= 0.70`) | 0.4286 | 1.0000 | 0.6000 | 8 |
+
+---
+
+## Reproducing Pipelines & Tests
+
+```bash
+# Run test suites
+.venv/bin/pytest tests/ -v
+
+# Run Duplicate Intelligence & Phase 2 ablation study
+.venv/bin/python scripts/run_ablation_study.py
+
+# Re-run Phase 1 (downloads ~1.1 GB raw corpora)
+.venv/bin/python scripts/download_datasets.py
+./scripts/verify_corpus.sh
+.venv/bin/python scripts/run_pipeline.py
+
+# Re-run Phase 2 training & evaluation
+.venv/bin/python scripts/prepare_phase2_data.py
+.venv/bin/python scripts/run_phase2.py
+```
+
+---
+
+## Project Structure
+
+```text
+├── config.yaml                  # Phase 1 pipeline configuration
+├── configs/phase2.yaml          # Phase 2 training & evaluation config
+├── Dockerfile                   # Container image definition
+├── docker-compose.yml           # Compose service + persistent DB volume
+├── dashboard/
+│   ├── auth.py                  # PBKDF2 hashing, HS256 JWT & RBAC
+│   ├── db.py                    # SQLite complaint & review persistence
+│   ├── index.html               # Glassmorphic SPA UI
+│   └── server.py                # Starlette ASGI server & REST API
+├── data/
+│   ├── annotations/             # Grievance schemas & annotation guides
+│   └── supervised/              # WikiAnn Hindi & XNLI Hindi splits
+├── models/                      # Vocab, embeddings, LMs, NER & classifiers
+├── report/                      # Phase 1 & Phase 2 technical reports
+├── results/                     # Saved JSON metrics & evaluation plots
+├── scripts/                     # Training, evaluation & ablation scripts
+├── src/                         # Phase 1 & Phase 2 core NLP modules
+└── tests/                       # Unit & integration test suites
+```
