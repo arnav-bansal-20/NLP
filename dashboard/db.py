@@ -7,13 +7,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = ROOT / "data" / "civiclens_operator.db"
+DB_PATH = Path(os.environ.get("CIVICLENS_DB_PATH", str(ROOT / "data" / "civiclens_operator.db")))
 
 
 def get_conn() -> sqlite3.Connection:
@@ -24,6 +25,7 @@ def get_conn() -> sqlite3.Connection:
 
 
 def init_db() -> None:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with get_conn() as conn:
         conn.execute(
             """

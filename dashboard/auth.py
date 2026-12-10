@@ -17,7 +17,7 @@ from typing import Any, Dict, Optional
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = ROOT / "data" / "civiclens_operator.db"
+DB_PATH = Path(os.environ.get("CIVICLENS_DB_PATH", str(ROOT / "data" / "civiclens_operator.db")))
 
 # Ephemeral fallback secret per process if env var is not set
 _JWT_SECRET = os.environ.get("CIVICLENS_JWT_SECRET") or secrets.token_hex(32)

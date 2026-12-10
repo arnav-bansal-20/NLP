@@ -439,9 +439,14 @@ async def api_duplicate_search(request: Request) -> JSONResponse:
 init_db()
 init_authority_users()
 
+async def api_health(_request: Request) -> JSONResponse:
+    return JSONResponse({"status": "ok"})
+
+
 app = Starlette(
     routes=[
         Route("/", index),
+        Route("/api/health", api_health),
         Route("/api/login", api_login, methods=["POST"]),
         Route("/api/register", api_register, methods=["POST"]),
         Route("/api/me", api_me),
@@ -459,4 +464,6 @@ app = Starlette(
 )
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8888, log_level="info")
+    host = os.environ.get("CIVICLENS_HOST", "127.0.0.1")
+    port = int(os.environ.get("CIVICLENS_PORT", "8888"))
+    uvicorn.run(app, host=host, port=port, log_level="info")

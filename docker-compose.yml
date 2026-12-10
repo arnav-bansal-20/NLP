@@ -1,0 +1,21 @@
+services:
+  civiclens:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: civiclens-app
+    ports:
+      - "8888:8888"
+    environment:
+      CIVICLENS_HOST: "0.0.0.0"
+      CIVICLENS_PORT: "8888"
+      CIVICLENS_DB_PATH: "/app/db/civiclens_operator.db"
+      CIVICLENS_JWT_SECRET: "${CIVICLENS_JWT_SECRET:-}"
+      CIVICLENS_AUTH_PASS: "${CIVICLENS_AUTH_PASS:-}"
+      CIVICLENS_ADMIN_PASS: "${CIVICLENS_ADMIN_PASS:-}"
+    volumes:
+      - civiclens_db:/app/db
+    restart: unless-stopped
+
+volumes:
+  civiclens_db:

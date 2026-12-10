@@ -107,7 +107,21 @@ The server starts on `http://127.0.0.1:8888`.
 Optional environment variables for local configuration:
 - `CIVICLENS_PORT` — Server port (default: `8888`)
 - `CIVICLENS_JWT_SECRET` — Secret key used for HS256 JWT signing
-- `CIVICLENS_AUTHORITY_PASS` / `CIVICLENS_ADMIN_PASS` — Override seeded portal passwords
+- `CIVICLENS_AUTH_PASS` / `CIVICLENS_ADMIN_PASS` — Seed initial Authority / Admin portal passwords
+
+### 3. Run with Docker
+
+```bash
+# Build and start with Docker Compose (persists SQLite DB in a named volume)
+CIVICLENS_ADMIN_PASS="YourStrongPass" docker compose up --build
+```
+
+Or build and run directly with Docker:
+
+```bash
+docker build -t civiclens .
+docker run -p 8888:8888 -e CIVICLENS_ADMIN_PASS="YourStrongPass" -v civiclens_db:/app/db civiclens
+```
 
 ---
 
